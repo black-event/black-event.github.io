@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Black Event — Инструктаж</title>
+<meta name="description" content="Инструктаж по боту Black Event временно на обновлении." />
+<meta name="theme-color" content="#08090C" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ru_RU" />
+<meta property="og:site_name" content="Black Event • CHILLI" />
+<meta property="og:url" content="https://black-event.github.io/" />
+<meta property="og:title" content="Black Event — Инструктаж" />
+<meta property="og:description" content="Инструктаж по боту Black Event временно на обновлении." />
+<meta property="og:image" content="https://black-event.github.io/og-preview.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<!-- Umami Analytics (privacy-friendly, cookie-free) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b4c20773-a8f1-448f-ba41-e7e046340157"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+
+  body {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(125deg, #06070a, #0c1020, #120b1e, #081520, #06070a);
+    background-size: 400% 400%;
+    animation: bgFlow 10s ease infinite;
+    color: #f5f6f8;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  @keyframes bgFlow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Переливающиеся тёмные пятна градиента */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+  }
+
+  .orb-1 {
+    width: 55vmax;
+    height: 55vmax;
+    top: -15vmax;
+    left: -10vmax;
+    background: radial-gradient(circle, rgba(64, 96, 224, 0.48) 0%, transparent 68%);
+    animation: drift1 9s ease-in-out infinite alternate;
+  }
+
+  .orb-2 {
+    width: 50vmax;
+    height: 50vmax;
+    bottom: -15vmax;
+    right: -10vmax;
+    background: radial-gradient(circle, rgba(138, 60, 196, 0.42) 0%, transparent 68%);
+    animation: drift2 11s ease-in-out infinite alternate;
+  }
+
+  .orb-3 {
+    width: 45vmax;
+    height: 45vmax;
+    top: 30%;
+    left: 35%;
+    background: radial-gradient(circle, rgba(24, 136, 178, 0.36) 0%, transparent 68%);
+    animation: drift3 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift1 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(38vw, 24vh, 0) scale(1.2); }
+  }
+
+  @keyframes drift2 {
+    0%   { transform: translate3d(0, 0, 0) scale(1.1); }
+    100% { transform: translate3d(-36vw, -26vh, 0) scale(0.95); }
+  }
+
+  @keyframes drift3 {
+    0%   { transform: translate3d(-18vw, 14vh, 0) scale(0.95); }
+    100% { transform: translate3d(20vw, -18vh, 0) scale(1.18); }
+  }
+
+  /* Лёгкая текстура чтобы не было полос на градиенте */
+  .bg-noise {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  main {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-size: clamp(30px, 5.5vw, 44px);
+    line-height: 1.12;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.72) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.56);
+    max-width: 420px;
+    margin-bottom: 34px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+  }
+
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: #ffffff;
+    color: #090a0d;
+  }
+
+  .btn-primary:hover {
+    background: rgba(255, 255, 255, 0.88);
+  }
+
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body, .orb { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <main>
+    <div class="eyebrow">Black Event</div>
+    <h1 id="title-scramble" data-text="Инструктаж временно недоступен">Инструктаж временно недоступен</h1>
+    <p>Обновляю документацию по боту. Скоро все будет работать.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://vk.com/club235351758" target="_blank" rel="noopener">Сообщество ВК</a>
+      <a class="btn btn-ghost" href="https://vk.com/id827241682" target="_blank" rel="noopener">Связаться</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const el = document.getElementById("title-scramble");
+      if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const target = el.dataset.text || el.textContent;
+      const chars = "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯабвгдежзиклмнопрстуфхцчшщэюя0123456789/_#";
+      let timerId = null;
+
+      function scramble() {
+        if (timerId) clearInterval(timerId);
+        let iteration = 0;
+
+        timerId = setInterval(() => {
+          el.textContent = target
+            .split("")
+            .map((ch, idx) => {
+              if (ch === " ") return " ";
+              if (idx < iteration) return ch;
+              return chars[Math.floor(Math.random() * chars.length)];
+            })
+            .join("");
+
+          iteration += 0.85;
+          if (iteration >= target.length) {
+            el.textContent = target;
+            clearInterval(timerId);
+            timerId = null;
+          }
+        }, 30);
+      }
+
+      scramble();
+      el.addEventListener("mouseenter", scramble);
+      el.addEventListener("click", scramble);
+    })();
+  </script>
+</body>
+</html>
