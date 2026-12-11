@@ -2,6 +2,12 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8" />
+<script>
+fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (cfg) { if (cfg && cfg.mode !== "guide") window.location.replace("./"); })
+  .catch(function () {});
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Black Event — Инструктаж по работе с ботом</title>
 <meta name="description" content="Актуальное руководство по работе с VK-ботом Black Event для проведения мероприятий на сервере CHILLI." />
