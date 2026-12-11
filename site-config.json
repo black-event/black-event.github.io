@@ -1,0 +1,11 @@
+{
+  "mode": "maintenance",
+  "eyebrow": "Black Event",
+  "title": "Инструктаж временно недоступен",
+  "subtitle": "Обновляю документацию по боту. Скоро все будет работать.",
+  "primary_btn_text": "Сообщество ВК",
+  "primary_btn_url": "https://vk.com/club235351758",
+  "secondary_btn_text": "Связаться",
+  "secondary_btn_url": "https://vk.com/id827241682",
+  "scramble_enabled": true
+}

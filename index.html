@@ -200,25 +200,31 @@
   <div class="bg-noise" aria-hidden="true"></div>
 
   <main>
-    <div class="eyebrow">Black Event</div>
+    <div class="eyebrow" id="site-eyebrow">Black Event</div>
     <h1 id="title-scramble" data-text="Инструктаж временно недоступен">Инструктаж временно недоступен</h1>
-    <p>Обновляю документацию по боту. Скоро все будет работать.</p>
+    <p id="site-subtitle">Обновляю документацию по боту. Скоро все будет работать.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="https://vk.com/club235351758" target="_blank" rel="noopener">Сообщество ВК</a>
-      <a class="btn btn-ghost" href="https://vk.com/id827241682" target="_blank" rel="noopener">Связаться</a>
+      <a class="btn btn-primary" id="btn-primary" href="https://vk.com/club235351758" target="_blank" rel="noopener">Сообщество ВК</a>
+      <a class="btn btn-ghost" id="btn-secondary" href="https://vk.com/id827241682" target="_blank" rel="noopener">Связаться</a>
     </div>
   </main>
 
   <script>
     (function () {
       const el = document.getElementById("title-scramble");
-      if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const eyebrowEl = document.getElementById("site-eyebrow");
+      const subtitleEl = document.getElementById("site-subtitle");
+      const primaryBtn = document.getElementById("btn-primary");
+      const secondaryBtn = document.getElementById("btn-secondary");
 
-      const target = el.dataset.text || el.textContent;
       const chars = "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯабвгдежзиклмнопрстуфхцчшщэюя0123456789/_#";
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let timerId = null;
+      let scrambleEnabled = true;
 
       function scramble() {
+        if (!el || reducedMotion || !scrambleEnabled) return;
+        const target = el.dataset.text || el.textContent;
         if (timerId) clearInterval(timerId);
         let iteration = 0;
 
@@ -241,9 +247,50 @@
         }, 30);
       }
 
-      scramble();
-      el.addEventListener("mouseenter", scramble);
-      el.addEventListener("click", scramble);
+      if (el) {
+        el.addEventListener("mouseenter", scramble);
+        el.addEventListener("click", scramble);
+      }
+
+      fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((cfg) => {
+          if (!cfg) {
+            scramble();
+            return;
+          }
+          if (cfg.mode === "guide") {
+            window.location.replace("guide.html");
+            return;
+          }
+          if (typeof cfg.eyebrow === "string" && eyebrowEl) {
+            eyebrowEl.textContent = cfg.eyebrow;
+            eyebrowEl.style.display = cfg.eyebrow.trim() ? "" : "none";
+          }
+          if (typeof cfg.title === "string" && el) {
+            el.dataset.text = cfg.title;
+            el.textContent = cfg.title;
+          }
+          if (typeof cfg.subtitle === "string" && subtitleEl) {
+            subtitleEl.textContent = cfg.subtitle;
+            subtitleEl.style.display = cfg.subtitle.trim() ? "" : "none";
+          }
+          if (primaryBtn) {
+            const txt = (cfg.primary_btn_text || "").trim();
+            primaryBtn.textContent = txt;
+            primaryBtn.href = cfg.primary_btn_url || "#";
+            primaryBtn.style.display = txt ? "" : "none";
+          }
+          if (secondaryBtn) {
+            const txt = (cfg.secondary_btn_text || "").trim();
+            secondaryBtn.textContent = txt;
+            secondaryBtn.href = cfg.secondary_btn_url || "#";
+            secondaryBtn.style.display = txt ? "" : "none";
+          }
+          scrambleEnabled = cfg.scramble_enabled !== false;
+          if (scrambleEnabled) scramble();
+        })
+        .catch(() => scramble());
     })();
   </script>
 </body>

@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Black Event — Инструктаж по работе с ботом</title>
+<meta name="description" content="Актуальное руководство по работе с VK-ботом Black Event для проведения мероприятий на сервере CHILLI." />
+<meta name="theme-color" content="#FFDD2D" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ru_RU" />
+<meta property="og:site_name" content="Black Event • CHILLI" />
+<meta property="og:url" content="https://black-event.github.io/" />
+<meta property="og:title" content="Black Event — Инструктаж по работе с ботом" />
+<meta property="og:description" content="Как создать МП за 4 строки, список всех команд (/start, /mylogs, /top), расписание отчётов и FAQ." />
+<meta property="og:image" content="https://black-event.github.io/og-preview.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Black Event — Инструктаж по работе с ботом" />
+<meta name="twitter:description" content="Как создать МП за 4 строки, список всех команд (/start, /mylogs, /top), расписание отчётов и FAQ." />
+<meta name="twitter:image" content="https://black-event.github.io/og-preview.png" />
+<!-- Umami Analytics (privacy-friendly, cookie-free) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b4c20773-a8f1-448f-ba41-e7e046340157"></script>
+<style>
+  :root {
+    --bg: #F6F7F8;
+    --surface: #FFFFFF;
+    --surface-2: #F2F4F7;
+    --border: #E6E8EC;
+    --text: #191C1F;
+    --text-2: #5F697A;
+    --text-3: #8F99A8;
+    --brand: #FFDD2D;
+    --brand-hover: #FCC521;
+    --brand-text: #191C1F;
+    --blue: #126DF7;
+    --blue-bg: #EBF3FF;
+    --green: #12B76A;
+    --green-bg: #ECFDF3;
+    --red: #E53935;
+    --red-bg: #FEE4E2;
+    --amber: #D97706;
+    --amber-bg: #FEF3C7;
+    --purple: #7C3AED;
+    --purple-bg: #F3E8FF;
+    --shadow: 0 2px 12px rgba(16, 24, 40, 0.04);
+    --shadow-md: 0 8px 28px rgba(16, 24, 40, 0.07);
+    --radius: 18px;
+    --radius-sm: 12px;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  }
+  [data-theme="dark"] {
+    --bg: #0E1015;
+    --surface: #161A22;
+    --surface-2: #1E2430;
+    --border: #2A3140;
+    --text: #F2F4F7;
+    --text-2: #9CA6B8;
+    --text-3: #6C7689;
+    --blue: #5A9BFF;
+    --blue-bg: rgba(90, 155, 255, 0.14);
+    --green: #32D583;
+    --green-bg: rgba(50, 213, 131, 0.14);
+    --red: #F97066;
+    --red-bg: rgba(249, 112, 102, 0.14);
+    --amber: #FBBF24;
+    --amber-bg: rgba(251, 191, 36, 0.14);
+    --purple: #A78BFA;
+    --purple-bg: rgba(167, 139, 250, 0.14);
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Nav */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 16px;
+    text-decoration: none;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--brand);
+    color: var(--brand-text);
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 16px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-link {
+    text-decoration: none;
+    color: var(--text-2);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 9px;
+    transition: all 0.15s;
+  }
+  .nav-link:hover { background: var(--surface-2); color: var(--text); }
+  @media (max-width: 740px) { .nav-links { display: none; } }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn-primary {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--brand-text);
+  }
+  .btn-primary:hover { background: var(--brand-hover); }
+
+  /* Container */
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px 36px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(255, 221, 45, 0.28) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  @media (max-width: 640px) { .hero { padding: 28px 20px; } }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-2);
+    margin-bottom: 16px;
+  }
+  .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+  .hero p {
+    margin: 0 0 24px;
+    font-size: 15.5px;
+    color: var(--text-2);
+    max-width: 680px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Sections */
+  section { margin-bottom: 36px; scroll-margin-top: 76px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .sec-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: var(--brand);
+    color: var(--brand-text);
+    font-size: 14px;
+    font-weight: 800;
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Two-column create event showcase */
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
+
+  .template-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.7;
+    margin: 12px 0 14px;
+    white-space: pre-line;
+  }
+  .steps-list {
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-2);
+  }
+  .steps-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .step-dot {
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    margin-top: 1px;
+  }
+
+  /* Interactive VK card demo */
+  .vk-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 14px;
+  }
+  .vk-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .vk-ava {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: var(--brand-text);
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+  }
+  .vk-name { font-weight: 700; font-size: 14px; }
+  .vk-time { font-size: 11.5px; color: var(--text-3); }
+  .vk-body {
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+  .vk-status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .vk-status.active { background: var(--blue-bg); color: var(--blue); }
+  .vk-status.done { background: var(--green-bg); color: var(--green); }
+  .vk-status.cancel { background: var(--red-bg); color: var(--red); }
+  .vk-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .vk-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.15s;
+  }
+  .vk-btn:active { transform: scale(0.98); }
+  .vk-btn.green { background: #4BB34B; color: #fff; }
+  .vk-btn.red { background: #E64646; color: #fff; }
+  .vk-reset {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--blue);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-weight: 600;
+  }
+
+  /* Command grid */
+  .cmd-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 720px) { .cmd-grid { grid-template-columns: 1fr; } }
+  .cmd-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 17px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.15s, transform 0.12s;
+  }
+  .cmd-item:hover { border-color: var(--text-3); transform: translateY(-1px); }
+  .cmd-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .cmd-code {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    font-weight: 700;
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 4px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .cmd-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .cmd-tag.dm { background: var(--blue-bg); color: var(--blue); }
+  .cmd-tag.all { background: var(--green-bg); color: var(--green); }
+  .cmd-tag.adm { background: var(--purple-bg); color: var(--purple); }
+  .cmd-desc {
+    font-size: 13.5px;
+    color: var(--text-2);
+    margin: 0;
+  }
+
+  /* Schedule cards */
+  .sched-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 860px) { .sched-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .sched-grid { grid-template-columns: 1fr; } }
+  .sched-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .sched-time {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .sched-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .sched-desc { font-size: 13px; color: var(--text-2); }
+
+  /* Search */
+  .search-input {
+    width: 260px;
+    max-width: 100%;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13.5px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-bg); }
+
+  /* Notice */
+  .notice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 720px) { .notice-grid { grid-template-columns: 1fr; } }
+  .notice {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--brand);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .notice strong { display: block; margin-bottom: 4px; font-size: 14.5px; }
+  .notice p { margin: 0; font-size: 13.5px; color: var(--text-2); }
+
+  /* FAQ */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .faq-item summary {
+    padding: 15px 18px;
+    font-weight: 700;
+    font-size: 14.5px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-3);
+    transition: transform 0.15s;
+  }
+  .faq-item[open] summary::after { content: "−"; color: var(--text); }
+  .faq-answer {
+    padding: 0 18px 16px;
+    font-size: 13.5px;
+    color: var(--text-2);
+    line-height: 1.6;
+  }
+
+  /* Changelog */
+  .changelog {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cl-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .cl-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .cl-date {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-2);
+  }
+  .cl-ver {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--blue-bg);
+    color: var(--blue);
+  }
+  .cl-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--text-2);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* Feedback banner */
+  .feedback-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 26px 28px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .feedback-card h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    letter-spacing: -0.02em;
+  }
+  .feedback-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-2);
+    max-width: 580px;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-2);
+  }
+  .footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  .footer a:hover { text-decoration: underline; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text);
+    color: var(--surface);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#">
+      <span class="brand-logo">B</span>
+      <span>Black Event</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="#create">Создание МП</a>
+      <a class="nav-link" href="#commands">Команды</a>
+      <a class="nav-link" href="#schedule">Статистика и ТОП</a>
+      <a class="nav-link" href="#admin">Для админов</a>
+      <a class="nav-link" href="#faq">FAQ</a>
+      <a class="nav-link" href="#changelog">Обновления</a>
+    </div>
+    <button id="themeBtn" class="btn" onclick="toggleTheme()">🌙 Тема</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="pill"><span class="pill-dot"></span> Сервер CHILLI • Версия 2.0</div>
+    <h1>Инструктаж по работе с ботом Black Event</h1>
+    <p>
+      Бот автоматизирует проведение мероприятий (МП) в VK-беседах: оформляет заявки в карточки с кнопками,
+      ведёт личную и общую статистику, строит ежемесячный рейтинг и выгружает подробные логи.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#create">🚀 Как создать МП</a>
+      <a class="btn" href="#commands">⌨️ Список команд</a>
+      <a class="btn" href="#admin">🛡️ Команды админов</a>
+    </div>
+  </header>
+
+  <!-- 1. CREATE EVENT -->
+  <section id="create">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">1</span> Создание и проведение МП</h2>
+    </div>
+    <div class="split">
+      <div class="card">
+        <strong style="font-size:16px;">Отправьте 4 строки в беседу</strong>
+        <p style="margin:6px 0 0; font-size:13.5px; color:var(--text-2);">
+          Каждое поле — с новой строки. Бот сам распознает форму и создаст карточку.
+        </p>
+        <div id="mpTemplate" class="template-box">Gleb_Vortex
+Король дигла
+20:30
+30 игроков</div>
+        <button class="btn btn-primary" onclick="copyText(document.getElementById('mpTemplate').textContent, 'Шаблон скопирован!')">📋 Скопировать шаблон</button>
+        <ul class="steps-list">
+          <li><span class="step-dot">1</span><span>Бот удалит исходное сообщение и отправит карточку с номером <strong>#ID</strong> и вашим тегом.</span></li>
+          <li><span class="step-dot">2</span><span>Нажать на кнопки может <strong>автор МП</strong> или <strong>администратор/модератор</strong> бота.</span></li>
+          <li><span class="step-dot">3</span><span>При нажатии <strong>«Отменить»</strong> бот попросит написать причину отмены в чат.</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <strong style="font-size:16px;">Интерактивный пример карточки</strong>
+        <p style="margin:6px 0 14px; font-size:13.5px; color:var(--text-2);">
+          Нажмите на кнопки ниже, чтобы посмотреть, как реагирует бот:
+        </p>
+        <div class="vk-card">
+          <div class="vk-head">
+            <div class="vk-ava">B</div>
+            <div>
+              <div class="vk-name">Black Event</div>
+              <div class="vk-time">только что</div>
+            </div>
+          </div>
+          <div class="vk-body">
+            <div><strong>🎮 Мероприятие #14385</strong></div>
+            <div>👤 Организатор: Gleb_Vortex</div>
+            <div>🏆 Название: Король дигла</div>
+            <div>🕒 Время: 20:30 • 👥 30 игроков</div>
+            <div id="demoStatus" class="vk-status active">⏳ Активно</div>
+          </div>
+          <div id="demoBtns" class="vk-btns">
+            <button class="vk-btn green" onclick="demoDone()">✅ Проведено</button>
+            <button class="vk-btn red" onclick="demoCancel()">❌ Отменить</button>
+          </div>
+          <button id="demoReset" class="vk-reset" style="display:none;" onclick="demoReset()">↻ Сбросить пример</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. USER COMMANDS -->
+  <section id="commands">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">2</span> Личный кабинет и команды для всех</h2>
+      <input id="cmdSearch" class="search-input" type="text" placeholder="🔍 Найти команду..." oninput="filterCmds()" />
+    </div>
+    <div class="cmd-grid" id="userCmds">
+      <div class="cmd-item" data-search="/start личный кабинет лс статистика логи">
+        <div class="cmd-top">
+          <span class="cmd-code" onclick="copyText('/start')">/start</span>
+          <span class="cmd-tag dm">Только в ЛС</span>
+        </div>
+        <p class="cmd-desc">Открывает личный кабинет с кнопками «Моя статистика» и «Логи» (выгрузка за 7 дней текстом или файлом).</p>
+      </div>
+      <div class="cmd-item" data-search="/mylogs /my_logs логи файл 15 дней отчет">
+        <div class="cmd-top">
+          <span class="cmd-code" onclick="copyText('/mylogs')">/mylogs</span>
+          <span class="cmd-tag all">Везде</span>
+        </div>
+        <p class="cmd-desc">Формирует подробный <code>.txt</code> отчёт за последние <strong>15 дней</strong>: сводка, длительность МП, топ форматов, активность по дням и список всех МП.</p>
+      </div>
+      <div class="cmd-item" data-search="/astats /стата персональная статистика">
+        <div class="cmd-top">
+          <span class="cmd-code" onclick="copyText('/astats')">/astats</span>
+          <span class="cmd-tag dm">В ЛС</span>
+        </div>
+        <p class="cmd-desc">Показывает вашу персональную статистику: количество МП, место в рейтинге и частый формат. Алиас: <code>/стата</code>.</p>
+      </div>
+      <div class="cmd-item" data-search="/get номер информация мп">
+        <div class="cmd-top">
+          <span class="cmd-code" onclick="copyText('/get ')">/get &lt;ID&gt;</span>
+          <span class="cmd-tag all">Везде</span>
+        </div>
+        <p class="cmd-desc">Подробная информация о конкретном мероприятии по его номеру (создатель, время, статус, кто обработал).</p>
+      </div>
+      <div class="cmd-item" data-search="/clear_my очистить свои активные мп">
+        <div class="cmd-top">
+          <span class="cmd-code" onclick="copyText('/clear_my')">/clear_my</span>
+          <span class="cmd-tag all">Везде</span>
+        </div>
+        <p class="cmd-desc">Снимает ваши зависшие активные мероприятия, если забыли закрыть старую карточку.</p>
+      </div>
+      <div class="cmd-item" data-search="/id vk id узнать">
+        <div class="cmd-top">
+          <span class="cmd-code" onclick="copyText('/id')">/id</span>
+          <span class="cmd-tag all">Везде</span>
+        </div>
+        <p class="cmd-desc">Показывает ваш числовой VK ID.</p>
+      </div>
+      <div class="cmd-item" data-search="/staff администраторы разработчик список">
+        <div class="cmd-top">
+          <span class="cmd-code" onclick="copyText('/staff')">/staff</span>
+          <span class="cmd-tag all">Везде</span>
+        </div>
+        <p class="cmd-desc">Выводит список разработчика и действующих администраторов бота.</p>
+      </div>
+      <div class="cmd-item" data-search="/app код привязка приложение mini app">
+        <div class="cmd-top">
+          <span class="cmd-code" onclick="copyText('/app ')">/app &lt;код&gt;</span>
+          <span class="cmd-tag all">Везде</span>
+        </div>
+        <p class="cmd-desc">Привязывает ваш VK-аккаунт к приложению / Mini App по одноразовому коду.</p>
+      </div>
+      <div class="cmd-item" data-search="/checksub подписка сообщество">
+        <div class="cmd-top">
+          <span class="cmd-code" onclick="copyText('/checksub')">/checksub</span>
+          <span class="cmd-tag all">Везде</span>
+        </div>
+        <p class="cmd-desc">Проверяет статус вашей подписки на сообщество бота.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SCHEDULE -->
+  <section id="schedule">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">3</span> Авто-отчёты и рейтинг ТОП-10</h2>
+    </div>
+    <div class="sched-grid">
+      <div class="sched-card">
+        <div class="sched-time">00:00 МСК</div>
+        <div class="sched-title">Итоги дня</div>
+        <div class="sched-desc">Ежедневно бот присылает сводку: проведено, отменено и всего за сутки, после чего обнуляет дневной счётчик.</div>
+      </div>
+      <div class="sched-card">
+        <div class="sched-time">13:00 и 21:00 МСК</div>
+        <div class="sched-title">Авто-ТОП 10</div>
+        <div class="sched-desc">Бот автоматически отправляет рейтинг самых активных администраторов среди участников текущей беседы.</div>
+      </div>
+      <div class="sched-card">
+        <div class="sched-time">Последний день • 23:59</div>
+        <div class="sched-title">Итоги месяца</div>
+        <div class="sched-desc">Публикуется финальный ТОП-10 администраторов по итогам завершившегося месяца.</div>
+      </div>
+      <div class="sched-card">
+        <div class="sched-time">1-е число • 00:00</div>
+        <div class="sched-title">Новый период</div>
+        <div class="sched-desc">Месячный рейтинг обнуляется, и бот оповещает беседы о старте нового отчётного периода.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ADMIN COMMANDS -->
+  <section id="admin">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">4</span> Команды администраторов бота</h2>
+    </div>
+    <div class="cmd-grid" id="adminCmds">
+      <div class="cmd-item" data-search="/top топ рейтинг администраторы">
+        <div class="cmd-top">
+          <span class="cmd-code" onclick="copyText('/top')">/top</span>
+          <span class="cmd-tag adm">Админы</span>
+        </div>
+        <p class="cmd-desc">Показывает текущий ТОП-10 активных администраторов среди участников беседы.</p>
+      </div>
+      <div class="cmd-item" data-search="/stats статистика день отчет">
+        <div class="cmd-top">
+          <span class="cmd-code" onclick="copyText('/stats')">/stats</span>
+          <span class="cmd-tag adm">Админы</span>
+        </div>
+        <p class="cmd-desc">Принудительно отправляет сводку мероприятий за текущий день в беседу.</p>
+      </div>
+      <div class="cmd-item" data-search="/activity график активность дней">
+        <div class="cmd-top">
+          <span class="cmd-code" onclick="copyText('/activity 7')">/activity [дней]</span>
+          <span class="cmd-tag adm">Админы</span>
+        </div>
+        <p class="cmd-desc">Строит и присылает картинкой график активности МП за указанное число дней.</p>
+      </div>
+      <div class="cmd-item" data-search="/zov созыв всех отметить">
+        <div class="cmd-top">
+          <span class="cmd-code" onclick="copyText('/zov ')">/zov [текст]</span>
+          <span class="cmd-tag adm">Админы</span>
+        </div>
+        <p class="cmd-desc">Общий сбор: отмечает всех участников беседы и добавляет ваше сообщение.</p>
+      </div>
+      <div class="cmd-item" data-search="/del удалить мп id">
+        <div class="cmd-top">
+          <span class="cmd-code" onclick="copyText('/del ')">/del &lt;ID&gt;</span>
+          <span class="cmd-tag adm">Админы</span>
+        </div>
+        <p class="cmd-desc">Удаляет конкретное мероприятие по его номеру.</p>
+      </div>
+      <div class="cmd-item" data-search="/clear очистить все активные">
+        <div class="cmd-top">
+          <span class="cmd-code" onclick="copyText('/clear')">/clear</span>
+          <span class="cmd-tag adm">Админы</span>
+        </div>
+        <p class="cmd-desc">Сбрасывает все активные мероприятия в текущей беседе.</p>
+      </div>
+      <div class="cmd-item" data-search="/clear_active очистить пользователя">
+        <div class="cmd-top">
+          <span class="cmd-code" onclick="copyText('/clear_active ')">/clear_active [@юзер]</span>
+          <span class="cmd-tag adm">Админы</span>
+        </div>
+        <p class="cmd-desc">Очищает активные мероприятия выбранного пользователя.</p>
+      </div>
+      <div class="cmd-item" data-search="/kick /кик исключить">
+        <div class="cmd-top">
+          <span class="cmd-code" onclick="copyText('/kick ')">/kick | /кик</span>
+          <span class="cmd-tag adm">Админы</span>
+        </div>
+        <p class="cmd-desc">Исключает пользователя из беседы (по упоминанию или ответом на сообщение).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. NOTES -->
+  <section id="notes">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">5</span> Важные примечания</h2>
+    </div>
+    <div class="notice-grid">
+      <div class="notice">
+        <strong>🔑 Права администратора в беседе</strong>
+        <p>Бот обязательно должен иметь права администратора чата — иначе он не сможет удалять исходные заявки, команды и служебные сообщения.</p>
+      </div>
+      <div class="notice">
+        <strong>🎛️ Inline-кнопки</strong>
+        <p>Кнопки «Проведено» и «Отменить» прикреплены прямо к карточке МП, не захламляют клавиатуру и исчезают сразу после обработки.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section id="faq">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">6</span> Частые вопросы (FAQ)</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Почему бот не создал карточку МП из моего сообщения?</summary>
+        <div class="faq-answer">
+          Обычно причина одна из двух: либо в сообщении не <strong>4 строки</strong> (нужно: Ник, Название МП, Время, Количество игроков — каждое с новой строки), либо у вас уже достигнут лимит активных незавершённых МП. Чтобы сбросить зависшие МП, отправьте <code>/clear_my</code>.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Почему я не могу нажать кнопку «Проведено» или «Отменить»?</summary>
+        <div class="faq-answer">
+          Кнопками карточки может управлять только её автор или администратор бота. Если нужно закрыть чужое зависшее МП — попросите администратора беседы.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Как получить файл со всеми моими МП для отчётности?</summary>
+        <div class="faq-answer">
+          Отправьте команду <code>/mylogs</code> в любой беседе с ботом или ему в ЛС — бот сформирует подробный <code>.txt</code> отчёт за последние <strong>15 дней</strong> (со сводкой, длительностью каждого МП и статистикой по дням). Для быстрого просмотра за 7 дней можно открыть ЛС боту и нажать <code>/start</code> → «Логи».
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Когда обнуляется рейтинг и дневная статистика?</summary>
+        <div class="faq-answer">
+          Дневная статистика подводится и обнуляется каждый день в <strong>00:00 МСК</strong>. Месячный рейтинг администраторов (ТОП-10) подводит итоги в последний день месяца в <strong>23:59 МСК</strong> и обнуляется <strong>1-го числа в 00:00 МСК</strong>.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Бот не удаляет моё сообщение после создания МП — что делать?</summary>
+        <div class="faq-answer">
+          Убедитесь, что боту выданы <strong>права администратора</strong> в настройках беседы VK. Без них VK API не разрешает боту удалять сообщения участников.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 7. CHANGELOG -->
+  <section id="changelog">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">7</span> История обновлений</h2>
+    </div>
+    <div class="changelog">
+      <div class="cl-item">
+        <div class="cl-head">
+          <span class="cl-date">08.12.2026</span>
+          <span class="cl-ver">v2.0</span>
+          <strong>Подробные логи за 15 дней, новый инструктаж и надёжность</strong>
+        </div>
+        <ul class="cl-list">
+          <li>Добавлена команда <code>/mylogs</code> — подробный <code>.txt</code> отчёт по активности за 15 дней (сводка, средняя длительность МП, топ форматов, активность по дням).</li>
+          <li>Обновлено приветственное сообщение для новых участников, добавлена поддержка входа по инвайт-ссылке.</li>
+          <li>Запущена эта интерактивная веб-страница руководства с примером карточки и поиском по командам.</li>
+          <li>Усилена система резервного копирования БД с проверкой целостности и авто-выгрузкой в облако.</li>
+        </ul>
+      </div>
+      <div class="cl-item">
+        <div class="cl-head">
+          <span class="cl-date">Осень 2026</span>
+          <span class="cl-ver">v1.5</span>
+          <strong>Личный кабинет, рейтинги и аналитика</strong>
+        </div>
+        <ul class="cl-list">
+          <li>Добавлен личный кабинет в ЛС боту (<code>/start</code>) со статистикой и логами за 7 дней.</li>
+          <li>Запущены авто-ТОП 10 в 13:00 и 21:00 МСК, итоги месяца и график активности <code>/activity</code>.</li>
+          <li>Добавлена отмена МП с указанием причины и права модерации для администраторов.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <div class="feedback-card">
+      <div>
+        <h3>Есть идея или нашли баг?</h3>
+        <p>
+          Заполните короткую форму обратной связи (займёт 2 минуты) — ваши предложения помогают делать
+          Black Event быстрее, удобнее и стабильнее.
+        </p>
+      </div>
+      <a
+        class="btn btn-primary"
+        style="padding: 11px 18px; font-size: 14px;"
+        href="https://forms.gle/8kX27HJJ7rwGfYwS9"
+        target="_blank"
+        rel="noopener"
+        onclick="if (window.umami) umami.track('open_feedback');"
+      >
+        Оставить отзыв →
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      Разработчик бота — администратор сервера CHILLI
+      <a href="https://vk.com/id827241682" target="_blank" rel="noopener">Gleb Vortex (@gleb_vortex)</a>
+    </div>
+    <div>Актуализировано: 08.12.2026</div>
+  </footer>
+</main>
+
+<div id="toast" class="toast">Скопировано</div>
+
+<script>
+function initTheme() {
+  const saved = localStorage.getItem("be_guide_theme") || "light";
+  document.documentElement.setAttribute("data-theme", saved);
+  document.getElementById("themeBtn").textContent = saved === "dark" ? "☀️ Тема" : "🌙 Тема";
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") || "light";
+  localStorage.setItem("be_guide_theme", cur === "dark" ? "light" : "dark");
+  initTheme();
+}
+
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+}
+function copyText(txt, msg) {
+  navigator.clipboard.writeText(txt).then(() => showToast(msg || "Скопировано: " + txt.trim()));
+  if (window.umami) {
+    umami.track(msg ? "copy_template" : "copy_command", { value: txt.trim() });
+  }
+}
+
+function demoDone() {
+  const st = document.getElementById("demoStatus");
+  st.className = "vk-status done";
+  st.textContent = "✅ МП проведено • засчитано в статистику";
+  document.getElementById("demoBtns").style.display = "none";
+  document.getElementById("demoReset").style.display = "inline-block";
+  if (window.umami) umami.track("demo_done");
+}
+function demoCancel() {
+  const st = document.getElementById("demoStatus");
+  st.className = "vk-status cancel";
+  st.textContent = "⛔ Отменено • причина: «Недостаточно игроков»";
+  document.getElementById("demoBtns").style.display = "none";
+  document.getElementById("demoReset").style.display = "inline-block";
+  if (window.umami) umami.track("demo_cancel");
+}
+function demoReset() {
+  const st = document.getElementById("demoStatus");
+  st.className = "vk-status active";
+  st.textContent = "⏳ Активно";
+  document.getElementById("demoBtns").style.display = "grid";
+  document.getElementById("demoReset").style.display = "none";
+}
+
+function filterCmds() {
+  const q = document.getElementById("cmdSearch").value.trim().toLowerCase();
+  document.querySelectorAll(".cmd-item").forEach(el => {
+    const hay = (el.dataset.search + " " + el.textContent).toLowerCase();
+    el.style.display = !q || hay.includes(q) ? "" : "none";
+  });
+}
+
+initTheme();
+</script>
+</body>
+</html>
