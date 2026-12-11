@@ -252,15 +252,10 @@
 
     <!-- Экран входа -->
     <section class="card" id="login-view">
-      <h1>Вход в админку</h1>
-      <p class="muted" style="margin-bottom: 18px;">
-        Токен хранится только локально в твоём браузере и нужен для сохранения настроек в репозиторий.
-        Создай <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained token</a>:
-        выбери <b>Resource owner: black-event</b> → <b>Only select repositories: black-event.github.io</b> → права <b>Contents: Read and write</b>.
-      </p>
+      <h1 style="margin-bottom: 18px;">Вход</h1>
       <div class="field">
-        <label for="token-input">GitHub Token</label>
-        <input type="password" id="token-input" placeholder="github_pat_..." autocomplete="off" />
+        <label for="token-input">Токен</label>
+        <input type="password" id="token-input" placeholder="Введите токен" autocomplete="off" />
       </div>
       <button class="btn btn-primary btn-full" id="login-btn" type="button">Войти</button>
       <div class="status" id="login-status"></div>
