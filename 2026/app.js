@@ -218,8 +218,8 @@ async function load(){
   $('#profile').textContent=user.name
   $('footer').hidden=false
   go(0)
- }catch{
-  if(token()===session)message('Не удалось загрузить итоги.',true)
+ }catch(err){
+  if(token()===session)message((err&&err.message)?('Не удалось загрузить итоги: '+err.message):'Не удалось загрузить итоги.',true)
  }
 }
 load()
