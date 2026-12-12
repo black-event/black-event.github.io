@@ -22,7 +22,7 @@ function baseUrl(){
   // обращаемся туда напрямую.
   const h = location.hostname;
   if(h.endsWith("duckdns.org") || h === "") return "";
-  if(h.endsWith("github.io")) return "https://api-blackevent.duckdns.org";
+  if(h.endsWith("github.io")) return "https://ellen-college-solaris-yellow.trycloudflare.com";
   return location.protocol + "//" + h + ":8010";
 }
 function token(){ return LS.getItem("be_token") || ""; }
@@ -32,10 +32,14 @@ async function api(path, opts={}){
   if(token()) headers["Authorization"] = "Bearer "+token();
   if(opts.body) headers["Content-Type"] = "application/json";
   let res;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12000);
   try{
-    res = await fetch(baseUrl()+path, {...opts, headers});
+    res = await fetch(baseUrl()+path, {...opts, headers, signal: ctrl.signal});
   }catch(e){
     throw new Error("Нет связи с сервером");
+  }finally{
+    clearTimeout(timer);
   }
   if(res.status === 401){ if(headers.Authorization === "Bearer "+token()) logout(); throw new Error("Сессия истекла — войдите заново"); }
   if(!res.ok){
