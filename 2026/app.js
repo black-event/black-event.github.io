@@ -152,15 +152,16 @@ function clearRecap(){
  user=null
  main.replaceChildren()
  $('footer').hidden=true
- $('#profile').textContent='В приложение'
+ $('#profile').textContent='Бот VK ↗'
  document.body.dataset.slide=0
 }
+const BOT_URL='https://vk.me/club235351758'
 function message(text,retry=false){
  clearRecap()
  main.innerHTML='<article><p></p><button class="cta"></button></article>'
  $('article p').textContent=text
- $('.cta').textContent=retry?'Повторить':'В приложение'
- $('.cta').onclick=()=>retry?location.reload():location.assign('../#stats')
+ $('.cta').textContent=retry?'Повторить':'Открыть бота в VK'
+ $('.cta').onclick=()=>retry?location.reload():location.assign(BOT_URL)
 }
 function valid(data){
  const series=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(k=>Number.isSafeInteger(k)&&k>=0)
@@ -176,14 +177,14 @@ function valid(data){
    data.activeDays<=total&&data.record.count>0&&data.record.count<=total&&
    /^2026-\d{2}-\d{2}$/.test(data.record.date)&&Number.isFinite(Date.parse(data.record.date))
 }
-function login(){
+function login(expired=false){
  clearRecap()
- location.replace('../#recap')
+ main.innerHTML=`<article>${label('Black Event · 2026')}<h1>${expired?'Ссылка устарела':'Персональные итоги 2026'}</h1><p>${expired?'Сессия истекла — запроси новую персональную ссылку у бота командой <b>/итоги</b>.':'Напиши боту команду <b>/итоги</b> в VK, чтобы получить свою персональную ссылку.'}</p><a class="cta" href="${BOT_URL}" target="_blank" rel="noopener">Открыть бота в VK</a></article>`
 }
 window.logout=()=>{
  LS.removeItem('be_token')
  LS.removeItem('be_user')
- login()
+ login(true)
 }
 window.addEventListener('storage',e=>{
  if(!e.key||['be_token','be_base'].includes(e.key)){clearRecap();location.reload()}
@@ -210,8 +211,7 @@ async function load(){
   if(!valid(data))throw Error()
   if(!data.activeDays){
     document.body.dataset.slide=6
-    main.innerHTML='<article>'+communityScreen(data,0)+'<p>У тебя пока нет мероприятий со статусом «Проведено» за 2026 год.</p><button class="cta">В приложение</button></article>'
-    $('.cta').onclick=()=>location.assign('../#stats')
+    main.innerHTML='<article>'+communityScreen(data,0)+'<p>У тебя пока нет мероприятий со статусом «Проведено» за 2026 год.</p><a class="cta" href="'+BOT_URL+'" target="_blank" rel="noopener">Открыть бота в VK</a></article>'
     return
   }
   user=data

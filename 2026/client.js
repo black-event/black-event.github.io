@@ -1,6 +1,18 @@
 "use strict";
 const LS = window.localStorage;
 
+// Magic Link: принимаем #t=<jwt>, #token=<jwt> или ?t=<jwt>, сохраняем и очищаем URL
+(function absorbMagicToken(){
+  const rawHash = (location.hash || "").replace(/^#/, "");
+  const hashParams = new URLSearchParams(rawHash);
+  const searchParams = new URLSearchParams(location.search || "");
+  const magic = (hashParams.get("t") || hashParams.get("token") || searchParams.get("t") || "").trim();
+  if(magic){
+    LS.setItem("be_token", magic);
+    try{ history.replaceState(null, "", location.pathname); }catch(_){}
+  }
+})();
+
 // адрес API: сохранённый → иначе тот же origin (приложение отдаёт nginx с /app)
 function baseUrl(){
   const saved = (LS.getItem("be_base")||"").trim().replace(/\/+$/,"");

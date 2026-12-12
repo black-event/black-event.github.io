@@ -37,6 +37,7 @@ h1 b{font-size:1.82em;line-height:1.02;letter-spacing:-.06em;margin-left:-.015em
 b{font-weight:700;color:var(--red)}
 p{font-size:clamp(16px,min(1.48vw,2.7svh),28px);line-height:1.5;margin:1.6em 0 0;color:#e3e3e3;letter-spacing:-.025em}
 .cta{margin-top:clamp(22px,4svh,48px);background:white;color:#090909;border-radius:99px;gap:12px;height:clamp(56px,7.6svh,78px);font-size:clamp(16px,1.25vw,24px);padding:0 2em;font-weight:800;letter-spacing:-.025em}
+a.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 footer{height:clamp(86px,13svh,144px);gap:12px}
 #count{font:600 16px monospace;white-space:nowrap}
 #count span,#count em{font-style:normal;color:#999;font-weight:400}
