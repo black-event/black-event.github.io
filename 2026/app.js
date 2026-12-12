@@ -1,5 +1,4 @@
 import {calendar,countdown,shortDate,percent,animate} from './moments.js'
-import {soundtrack} from './music.js'
 import {savePoster} from './poster.js'
 const $=q=>document.querySelector(q)
 const main=$('main')
@@ -23,7 +22,7 @@ const communityScreen=(data,total)=>{
  ${total?stat(percent(total,all),'твой вклад'):''}</div>
  ${peakDate?`<p>Пик сообщества — ${shortDate(peakDate)}.<br>За день — ${fmt(peakCount)} ${events(peakCount)}.</p>`:''}`
 }
-let user,slide=0,ac,stopTimer
+let user,slide=0,stopTimer
 const pad=n=>String(n).padStart(2,'0')
 $('#prev').innerHTML=arrow
 $('#next').innerHTML=arrow
@@ -97,7 +96,7 @@ function go(i){
    <button id="restart">Смотреть заново</button>`
  ]
  main.innerHTML='<article>'+screens[slide]()+'</article>'
- animate(ac,slide===8)
+ animate(null,slide===8)
  if(slide===3)calendar(user.daily,record.date,events)
  if(slide===0)$('#start').onclick=()=>go(1)
  if(slide===2){
@@ -119,16 +118,6 @@ function go(i){
   }
  }
  window.scrollTo(0,0)
-}
-$('#audio').onclick=async()=>{
- const b=$('#audio')
- try{
-  ac??=soundtrack()
-  if(b.ariaPressed==='true')await ac.suspend()
-  else await ac.resume()
-  b.ariaPressed=String(ac.state==='running')
-  b.ariaLabel=ac.state==='running'?'Выключить музыку':'Включить музыку'
- }catch{b.textContent='×';b.ariaLabel='Музыка недоступна'}
 }
 document.onkeydown=e=>{
  if(e.target.matches("input")||e.altKey||e.ctrlKey||e.metaKey)return
