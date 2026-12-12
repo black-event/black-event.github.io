@@ -23,6 +23,8 @@ const communityScreen=(data,total)=>{
  ${peakDate?`<p>Пик сообщества — ${shortDate(peakDate)}.<br>За день — ${fmt(peakCount)} ${events(peakCount)}.</p>`:''}`
 }
 let user,slide=0,stopTimer
+const bossAudio=new Audio('assets/boss.mp3')
+bossAudio.preload='auto'
 const pad=n=>String(n).padStart(2,'0')
 $('#prev').innerHTML=arrow
 $('#next').innerHTML=arrow
@@ -108,6 +110,8 @@ function go(i){
   buttons[peak].click()
  }
  if(slide===titles.length-1){
+  bossAudio.currentTime=0
+  bossAudio.play().catch(()=>{})
   $('#restart').onclick=()=>go(0)
   $('#save').onclick=async e=>{
    const button=e.currentTarget
@@ -116,6 +120,9 @@ function go(i){
    catch{button.textContent='Ошибка · Повторить'}
    finally{button.disabled=false}
   }
+ }else{
+  bossAudio.pause()
+  bossAudio.currentTime=0
  }
  window.scrollTo(0,0)
 }
@@ -134,6 +141,8 @@ main.ontouchend=e=>{
 }
 
 function clearRecap(){
+ bossAudio.pause()
+ bossAudio.currentTime=0
  stopTimer?.()
  stopTimer=null
  document.body.classList.remove('waiting')
