@@ -9,21 +9,21 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
   .catch(function () {});
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Black Event — Справка по работе с ботом</title>
-<meta name="description" content="Пошаговая инструкция по работе с VK-ботом Black Event: как создать МП, какие команды использовать и когда приходят отчёты." />
+<title>Black Event - Справка по работе с ботом</title>
+<meta name="description" content="Пошаговая инструкция по работе с ботом Black Event: как создать МП, какие команды использовать и когда приходят отчёты." />
 <meta name="theme-color" content="#FFDD2D" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="ru_RU" />
 <meta property="og:site_name" content="Black Event • CHILLI" />
 <meta property="og:url" content="https://black-event.github.io/" />
-<meta property="og:title" content="Black Event — Справка по работе с ботом" />
+<meta property="og:title" content="Black Event - Справка по работе с ботом" />
 <meta property="og:description" content="Как создать МП за 4 строки, какие команды доступны, когда приходят отчёты и что делать при ошибках." />
 <meta property="og:image" content="https://black-event.github.io/og-preview.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Black Event — Справка по работе с ботом" />
+<meta name="twitter:title" content="Black Event - Справка по работе с ботом" />
 <meta name="twitter:description" content="Как создать МП за 4 строки, какие команды доступны, когда приходят отчёты и что делать при ошибках." />
 <meta name="twitter:image" content="https://black-event.github.io/og-preview.png" />
 <!-- Umami Analytics (privacy-friendly, cookie-free) -->
@@ -664,8 +664,8 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
     <div class="pill"><span class="pill-dot"></span> Сервер CHILLI • Версия 2.0</div>
     <h1>Как пользоваться ботом Black Event</h1>
     <p>
-      Black Event помогает проводить мероприятия (МП) в беседах ВКонтакте. Бот сам превращает вашу заявку в карточку с кнопками,
-      считает статистику, формирует рейтинг организаторов и выгружает отчёты за 7 или 15 дней.
+      Бот помогает проводить мероприятия (МП) в беседах ВКонтакте. Он превращает вашу заявку в карточку с кнопками,
+      считает статистику, составляет рейтинг организаторов и выгружает отчёты за 7 или 15 дней.
     </p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#create">Как создать МП</a>
@@ -683,16 +683,15 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
       <div class="notice">
         <strong>Подпишитесь на сообщество бота</strong>
         <p>
-          Без подписки бот не примет заявку на МП в беседе. Подпишитесь на
-          <a href="https://vk.com/club235351758" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;text-decoration:none;">сообщество Black Event</a>
-          — после этого заявки заработают сразу.
+          Подпишитесь на <a href="https://vk.com/club235351758" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;text-decoration:none;">сообщество Black Event</a>.
+          Без подписки бот не примет вашу заявку в беседе. Сразу после подписки всё заработает.
         </p>
       </div>
       <div class="notice">
-        <strong>Разрешите сообщения от сообщества</strong>
+        <strong>Откройте личные сообщения с ботом</strong>
         <p>
-          Откройте <a href="https://vk.me/club235351758" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;text-decoration:none;">личные сообщения с ботом</a>
-          и нажмите «Начать». Так вы сможете пользоваться личным кабинетом и получать важные уведомления.
+          Перейдите в <a href="https://vk.me/club235351758" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;text-decoration:none;">диалог с ботом</a>
+          и нажмите «Начать». После этого вы сможете открывать личный кабинет и получать уведомления.
         </p>
       </div>
     </div>
@@ -705,10 +704,10 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
     </div>
     <div class="split">
       <div class="card">
-        <strong style="font-size:16px;">Отправьте в беседу сообщение из 4 строк</strong>
+        <strong style="font-size:16px;">Отправьте в беседу 4 строки</strong>
         <p style="margin:6px 0 0; font-size:13.5px; color:var(--text-2);">
-          Пишите каждое значение с новой строки: ник, название МП, время в формате <code>ЧЧ:ММ</code> и число игроков.
-          Если указанное время сегодня уже прошло, бот автоматически перенесёт МП на завтра.
+          Напишите каждое поле с новой строки: ник, название МП, время в формате <code>ЧЧ:ММ</code> и число игроков.
+          Если указанное время сегодня уже прошло, бот перенесёт мероприятие на завтра.
         </p>
         <div id="mpTemplate" class="template-box">Gleb_Vortex
 Король дигла
@@ -716,16 +715,16 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
 30 игроков</div>
         <button class="btn btn-primary" onclick="copyText(document.getElementById('mpTemplate').textContent, 'Шаблон скопирован')">Скопировать шаблон</button>
         <ul class="steps-list">
-          <li><span class="step-dot">1</span><span>Бот удалит ваше сообщение и опубликует карточку с номером <strong>#ID</strong>, вашим упоминанием и двумя кнопками.</span></li>
-          <li><span class="step-dot">2</span><span>Когда мероприятие закончится, нажмите <strong>«Проведено»</strong> — оно попадёт в вашу статистику. Кнопка доступна за 1 час до указанного времени (для администраторов — в любой момент).</span></li>
-          <li><span class="step-dot">3</span><span>Если МП сорвалось, нажмите <strong>«Отменить»</strong> и следующим сообщением напишите причину. Бот обновит карточку и скроет лишние сообщения.</span></li>
+          <li><span class="step-dot">1</span><span>Бот оформит карточку с номером <strong>#ID</strong>, вашим упоминанием и двумя кнопками, а исходное сообщение удалит.</span></li>
+          <li><span class="step-dot">2</span><span>Когда МП закончится, нажмите <strong>«Проведено»</strong> - оно попадёт в вашу статистику. Кнопка открывается за 1 час до времени начала и остаётся активной после старта. Например, для МП в 20:30 её можно нажать с 19:30. Администраторы бота могут закрыть карточку в любое время.</span></li>
+          <li><span class="step-dot">3</span><span>Если МП сорвалось, нажмите <strong>«Отменить»</strong> и следующим сообщением напишите причину. Бот обновит статус карточки.</span></li>
         </ul>
       </div>
 
       <div class="card">
         <strong style="font-size:16px;">Как выглядит карточка в беседе</strong>
         <p style="margin:6px 0 14px; font-size:13.5px; color:var(--text-2);">
-          Попробуйте нажать на кнопки ниже — так бот отреагирует в реальном чате.
+          Нажмите на кнопки ниже - так бот отреагирует в реальном чате.
         </p>
         <div class="vk-card">
           <div class="vk-head">
@@ -749,8 +748,8 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
           <button id="demoReset" class="vk-reset" style="display:none;" onclick="demoReset()">↻ Сбросить пример</button>
         </div>
         <p style="margin:14px 0 0; font-size:13px; color:var(--text-2);">
-          <strong>Важно:</strong> одновременно у вас может быть не больше <strong>2 активных МП</strong>.
-          Если лимит исчерпан, закройте старые карточки или отправьте команду <code>/clear_my</code>.
+          <strong>Ограничение:</strong> одновременно можно держать не больше <strong>2 активных МП</strong>.
+          Пока вы не закроете хотя бы одно из них, бот не даст создать третье. Если забыли закрыть старые карточки, отправьте <code>/clear_my</code>.
         </p>
       </div>
     </div>
@@ -763,7 +762,7 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
       <input id="cmdSearch" class="search-input" type="text" placeholder="Найти команду..." oninput="filterCmds()" />
     </div>
     <p style="margin:-6px 0 16px; font-size:14px; color:var(--text-2);">
-      Нажмите на любую команду, чтобы скопировать её. В беседах бот автоматически удаляет сообщение с командой после выполнения.
+      Нажмите на команду, чтобы скопировать её. В беседах бот сам удаляет сообщение с командой после ответа.
     </p>
     <div class="cmd-grid" id="userCmds">
       <div class="cmd-item" data-search="/start личный кабинет лс статистика логи 7 дней">
@@ -771,14 +770,14 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
           <span class="cmd-code" onclick="copyText('/start')">/start</span>
           <span class="cmd-tag dm">Только в ЛС</span>
         </div>
-        <p class="cmd-desc">Открывает личный кабинет. Внутри две кнопки: «Моя статистика» и «Логи» — выгрузка ваших МП за 7 дней текстом или файлом <code>.txt</code>.</p>
+        <p class="cmd-desc">Открывает личный кабинет. Внутри две кнопки: «Моя статистика» и «Логи» - выгрузка ваших МП за 7 дней текстом или файлом <code>.txt</code>.</p>
       </div>
       <div class="cmd-item" data-search="/mylogs /my_logs логи файл 15 дней отчет">
         <div class="cmd-top">
           <span class="cmd-code" onclick="copyText('/mylogs')">/mylogs</span>
           <span class="cmd-tag all">Везде</span>
         </div>
-        <p class="cmd-desc">Присылает <code>.txt</code> файл с подробным отчётом за последние <strong>15 дней</strong>: сколько МП проведено и отменено, средняя длительность, частые форматы и список всех карточек.</p>
+        <p class="cmd-desc">Присылает <code>.txt</code> файл с отчётом за последние <strong>15 дней</strong>. Внутри сводка по проведённым и отменённым МП, средняя длительность, частые форматы и полный список карточек.</p>
       </div>
       <div class="cmd-item" data-search="/astats /стата персональная статистика">
         <div class="cmd-top">
@@ -794,33 +793,33 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
         </div>
         <p class="cmd-desc">Показывает ТОП-5 самых популярных названий мероприятий за текущую неделю.</p>
       </div>
-      <div class="cmd-item" data-search="/clear_my очистить закрыть свои активные мп">
+      <div class="cmd-item" data-search="/clear_my очистить удалить свои активные мп">
         <div class="cmd-top">
           <span class="cmd-code" onclick="copyText('/clear_my')">/clear_my</span>
           <span class="cmd-tag all">Везде</span>
         </div>
-        <p class="cmd-desc">Снимает ваши незавершённые МП. Используйте, если забыли закрыть старые карточки и упёрлись в лимит из 2 активных мероприятий.</p>
+        <p class="cmd-desc">Удаляет все ваши незавершённые МП из списка активных. Они не засчитываются в статистику, а вы снова можете создавать новые карточки.</p>
       </div>
       <div class="cmd-item" data-search="/id vk id узнать чат">
         <div class="cmd-top">
           <span class="cmd-code" onclick="copyText('/id')">/id</span>
           <span class="cmd-tag all">Везде</span>
         </div>
-        <p class="cmd-desc">Показывает числовой ID текущей беседы или ваш VK ID в личных сообщениях.</p>
+        <p class="cmd-desc">Показывает номер текущей беседы, а в личных сообщениях - ваш ID ВКонтакте.</p>
       </div>
       <div class="cmd-item" data-search="/staff администраторы разработчик список">
         <div class="cmd-top">
           <span class="cmd-code" onclick="copyText('/staff')">/staff</span>
           <span class="cmd-tag all">Везде</span>
         </div>
-        <p class="cmd-desc">Показывает список разработчика и действующих администраторов бота.</p>
+        <p class="cmd-desc">Показывает разработчика и список действующих администраторов бота.</p>
       </div>
       <div class="cmd-item" data-search="/app код привязка приложение">
         <div class="cmd-top">
           <span class="cmd-code" onclick="copyText('/app ')">/app &lt;код&gt;</span>
           <span class="cmd-tag all">Везде</span>
         </div>
-        <p class="cmd-desc">Привязывает ваш аккаунт ВКонтакте к приложению по одноразовому коду. Пример: <code>/app 123456</code>.</p>
+        <p class="cmd-desc">Привязывает ваш аккаунт ВКонтакте к приложению по коду из экрана входа. Пример: <code>/app 123456</code>.</p>
       </div>
     </div>
   </section>
@@ -831,28 +830,28 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
       <h2 class="sec-title"><span class="sec-num">4</span> Когда приходят автоматические отчёты и рейтинги?</h2>
     </div>
     <p style="margin:-6px 0 16px; font-size:14px; color:var(--text-2);">
-      Все автоматические сообщения отправляются по московскому времени (МСК). Вам не нужно запускать их вручную.
+      Бот отправляет отчёты сам по московскому времени (МСК). Запускать их вручную не нужно.
     </p>
     <div class="sched-grid">
       <div class="sched-card">
         <div class="sched-time">Каждый день • 00:00</div>
         <div class="sched-title">Итоги дня</div>
-        <div class="sched-desc">Бот присылает в беседу число проведённых и отменённых МП за сутки, затем обнуляет дневной счётчик.</div>
+        <div class="sched-desc">Бот присылает в беседу число проведённых и отменённых МП за сутки. После этого статистика за новый день начинает считаться с нуля.</div>
       </div>
       <div class="sched-card">
         <div class="sched-time">Каждый день • 13:00 и 21:00</div>
         <div class="sched-title">Авто-ТОП 10</div>
-        <div class="sched-desc">Публикуется рейтинг 10 самых активных организаторов среди участников текущей беседы.</div>
+        <div class="sched-desc">В беседе появляется рейтинг 10 самых активных организаторов среди участников этого чата.</div>
       </div>
       <div class="sched-card">
         <div class="sched-time">Понедельник • 00:00</div>
         <div class="sched-title">Обновление топа МП</div>
-        <div class="sched-desc">Сбрасывается недельный рейтинг популярных названий мероприятий (команда <code>/stats</code>).</div>
+        <div class="sched-desc">Рейтинг популярных названий МП из команды <code>/stats</code> сбрасывается и начинает собираться за новую неделю.</div>
       </div>
       <div class="sched-card">
         <div class="sched-time">Конец месяца • 23:59 и 1-е • 00:00</div>
         <div class="sched-title">Итоги месяца</div>
-        <div class="sched-desc">В последний день месяца бот публикует финальный ТОП-10, а 1-го числа в 00:00 начинает новый отчётный период.</div>
+        <div class="sched-desc">В последний день месяца бот публикует итоговый ТОП-10, а 1-го числа в 00:00 рейтинг начинает считаться заново.</div>
       </div>
     </div>
   </section>
@@ -863,7 +862,7 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
       <h2 class="sec-title"><span class="sec-num">5</span> Какие команды есть у администраторов?</h2>
     </div>
     <p style="margin:-6px 0 16px; font-size:14px; color:var(--text-2);">
-      Эти команды работают только у пользователей из списка администраторов бота (проверить список можно через <code>/staff</code>).
+      Эти команды доступны только администраторам бота. Список можно посмотреть командой <code>/staff</code>.
     </p>
     <div class="cmd-grid" id="adminCmds">
       <div class="cmd-item" data-search="/top топ рейтинг администраторы">
@@ -871,70 +870,56 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
           <span class="cmd-code" onclick="copyText('/top')">/top</span>
           <span class="cmd-tag adm">Админы</span>
         </div>
-        <p class="cmd-desc">Выводит текущий ТОП-10 активных организаторов среди участников беседы.</p>
-      </div>
-      <div class="cmd-item" data-search="/activity график активность дней">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/activity 7')">/activity [дней]</span>
-          <span class="cmd-tag adm">Админы</span>
-        </div>
-        <p class="cmd-desc">Строит график активности МП картинкой за указанное число дней (по умолчанию — 7). Пример: <code>/activity 14</code>.</p>
+        <p class="cmd-desc">Показывает текущий ТОП-10 активных организаторов среди участников беседы.</p>
       </div>
       <div class="cmd-item" data-search="/get номер информация мп id">
         <div class="cmd-top">
           <span class="cmd-code" onclick="copyText('/get ')">/get &lt;ID&gt;</span>
           <span class="cmd-tag adm">Админы</span>
         </div>
-        <p class="cmd-desc">Показывает подробную карточку мероприятия по его номеру: организатор, время, статус и кто его закрыл. Пример: <code>/get 14385</code>.</p>
+        <p class="cmd-desc">Показывает подробную информацию о мероприятии по его номеру: организатор, время, статус и кто его закрыл. Пример: <code>/get 14385</code>.</p>
       </div>
       <div class="cmd-item" data-search="/zov созыв всех отметить пинг">
         <div class="cmd-top">
           <span class="cmd-code" onclick="copyText('/zov ')">/zov [текст]</span>
           <span class="cmd-tag adm">Админы</span>
         </div>
-        <p class="cmd-desc">Отмечает всех участников беседы и добавляет ваш текст объявления.</p>
+        <p class="cmd-desc">Отмечает всех участников беседы. Если дописать текст после команды, бот добавит его к объявлению.</p>
       </div>
       <div class="cmd-item" data-search="/del удалить мп id">
         <div class="cmd-top">
           <span class="cmd-code" onclick="copyText('/del ')">/del &lt;ID&gt;</span>
           <span class="cmd-tag adm">Админы</span>
         </div>
-        <p class="cmd-desc">Удаляет конкретное мероприятие из базы данных по его номеру.</p>
+        <p class="cmd-desc">Полностью удаляет мероприятие по его номеру. Пример: <code>/del 14385</code>.</p>
       </div>
       <div class="cmd-item" data-search="/clear удалить сообщение ответ">
         <div class="cmd-top">
           <span class="cmd-code" onclick="copyText('/clear')">/clear</span>
           <span class="cmd-tag adm">Админы</span>
         </div>
-        <p class="cmd-desc">Удаляет выбранное сообщение в беседе для всех. Отправьте команду ответом (reply) на нужное сообщение.</p>
+        <p class="cmd-desc">Удаляет выбранное сообщение в беседе для всех. Нажмите «Ответить» на нужное сообщение и отправьте <code>/clear</code>.</p>
       </div>
       <div class="cmd-item" data-search="/clear_active очистить активные мп пользователя">
         <div class="cmd-top">
           <span class="cmd-code" onclick="copyText('/clear_active ')">/clear_active [@юзер]</span>
           <span class="cmd-tag adm">Админы</span>
         </div>
-        <p class="cmd-desc">Удаляет активные мероприятия выбранного пользователя. Без указания пользователя очищает все активные МП.</p>
+        <p class="cmd-desc">Удаляет активные мероприятия выбранного пользователя. Если отправить команду просто как <code>/clear_active</code>, удалятся все активные МП всех участников.</p>
       </div>
       <div class="cmd-item" data-search="/kick /кик исключить">
         <div class="cmd-top">
           <span class="cmd-code" onclick="copyText('/kick ')">/kick | /кик</span>
           <span class="cmd-tag adm">Админы</span>
         </div>
-        <p class="cmd-desc">Исключает участника из беседы по упоминанию, ID или в ответ на его сообщение.</p>
+        <p class="cmd-desc">Исключает участника из беседы. Укажите его упоминание или ID после команды, либо ответьте командой на его сообщение.</p>
       </div>
       <div class="cmd-item" data-search="/checksub подписка таблица сообщество">
         <div class="cmd-top">
           <span class="cmd-code" onclick="copyText('/checksub')">/checksub</span>
           <span class="cmd-tag adm">Админы</span>
         </div>
-        <p class="cmd-desc">Сверяет список из таблицы с подписчиками сообщества и показывает, кто ещё не подписан на бота.</p>
-      </div>
-      <div class="cmd-item" data-search="/dm_mode режим проверка лс hard soft off">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/dm_mode ')">/dm_mode [режим]</span>
-          <span class="cmd-tag adm">Админы</span>
-        </div>
-        <p class="cmd-desc">Управляет проверкой открытых ЛС с ботом для всех чатов: <code>hard</code>, <code>soft</code> или <code>off</code>. Без аргумента показывает текущий режим.</p>
+        <p class="cmd-desc">Сверяет список участников из таблицы с подписчиками сообщества и показывает, кто ещё не подписан на бота.</p>
       </div>
     </div>
   </section>
@@ -948,37 +933,37 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
       <details class="faq-item" open>
         <summary>Почему бот не создал карточку МП из моего сообщения?</summary>
         <div class="faq-answer">
-          Проверьте три вещи:
-          <br>1. <strong>Подписка.</strong> Вы должны быть подписаны на сообщество Black Event, иначе бот отклонит заявку.
-          <br>2. <strong>Формат сообщения.</strong> В тексте должно быть ровно 4 строки — каждая с новой строки (Ник, Название, Время, Количество игроков).
-          <br>3. <strong>Лимит активных МП.</strong> У вас уже может быть 2 незакрытых мероприятия. Закройте их кнопками или отправьте команду <code>/clear_my</code>.
+          Обычно причина одна из трёх:
+          <br>1. <strong>Нет подписки.</strong> Подпишитесь на сообщество Black Event, иначе бот не примет заявку.
+          <br>2. <strong>Неверный формат.</strong> В сообщении должно быть 4 строки - каждая с новой строки (Ник, Название, Время, Количество игроков).
+          <br>3. <strong>Уже есть 2 активных МП.</strong> Бот не даст создать третье, пока не закрыто хотя бы одно старое. Закройте карточки кнопками или отправьте <code>/clear_my</code>.
         </div>
       </details>
       <details class="faq-item">
         <summary>Почему не нажимается кнопка «Проведено»?</summary>
         <div class="faq-answer">
-          Обычно причина одна из двух:
-          <br>1. <strong>Слишком рано.</strong> Отметить МП как проведённое можно только за <strong>1 час до времени начала</strong>, указанного в карточке.
-          <br>2. <strong>Чужая карточка.</strong> Управлять кнопками может только автор мероприятия или администратор бота.
+          Проверьте два условия:
+          <br>1. <strong>Время начала.</strong> Кнопка открывается за 1 час до времени из карточки и остаётся доступной после начала МП. Например, если МП назначено на 20:30, нажать «Проведено» можно с 19:30.
+          <br>2. <strong>Автор карточки.</strong> Закрыть МП может только его создатель или администратор бота.
         </div>
       </details>
       <details class="faq-item">
         <summary>Как выгрузить свои мероприятия для отчёта?</summary>
         <div class="faq-answer">
           Отправьте <code>/mylogs</code> в любой беседе с ботом или в личные сообщения. Бот пришлёт <code>.txt</code> файл за последние <strong>15 дней</strong> со сводкой, длительностью каждого МП и разбивкой по дням.
-          <br>Если нужен быстрый список за 7 дней — напишите боту в ЛС <code>/start</code> и нажмите «Логи».
+          <br>Для быстрого просмотра за 7 дней напишите боту в личные сообщения <code>/start</code> и нажмите «Логи».
         </div>
       </details>
       <details class="faq-item">
         <summary>Почему бот не удаляет моё сообщение после создания МП или команды?</summary>
         <div class="faq-answer">
-          У бота нет прав администратора в этой беседе. Выдайте боту права администратора в настройках чата ВКонтакте — без них VK не разрешает удалять чужие сообщения.
+          У бота нет прав администратора в этой беседе. Выдайте боту права администратора в настройках чата ВКонтакте - без них ВКонтакте не разрешает удалять чужие сообщения.
         </div>
       </details>
       <details class="faq-item">
         <summary>Я ошибся при заполнении карточки. Как её исправить?</summary>
         <div class="faq-answer">
-          Отредактировать готовую карточку нельзя. Нажмите «Отменить», укажите причиной «Ошибка в данных» и отправьте заявку заново.
+          Изменить уже созданную карточку нельзя. Нажмите «Отменить», напишите причиной «Ошибка в данных» и отправьте заявку заново.
         </div>
       </details>
     </div>
@@ -997,22 +982,22 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
           <strong>Логи за 15 дней, обновлённая справка и автовосстановление</strong>
         </div>
         <ul class="cl-list">
-          <li>Добавлена команда <code>/mylogs</code> — выгрузка подробного <code>.txt</code> отчёта за 15 дней.</li>
-          <li>Запущена система автоматического восстановления: если VK-бот внезапно остановится, он перезапустится сам в течение минуты.</li>
-          <li>Обновлена справка по работе с ботом — теперь с пошаговыми инструкциями, примером карточки и поиском по командам.</li>
-          <li>Усилено резервное копирование базы данных с проверкой целостности.</li>
+          <li>Появилась команда <code>/mylogs</code> - выгрузка подробного <code>.txt</code> отчёта за 15 дней.</li>
+          <li>Заработало автоматическое восстановление: если бот внезапно остановится, он перезапустится сам в течение минуты.</li>
+          <li>Обновилась справка по боту - с пошаговыми инструкциями, примером карточки и поиском по командам.</li>
+          <li>Добавлено регулярное резервное копирование данных.</li>
         </ul>
       </div>
       <div class="cl-item">
         <div class="cl-head">
           <span class="cl-date">Осень 2026</span>
           <span class="cl-ver">v1.5</span>
-          <strong>Личный кабинет, рейтинги и графики</strong>
+          <strong>Личный кабинет, рейтинги и причины отмены</strong>
         </div>
         <ul class="cl-list">
-          <li>Появился личный кабинет в ЛС боту (<code>/start</code>) со статистикой и логами за 7 дней.</li>
-          <li>Запущены авто-ТОП 10 в 13:00 и 21:00 МСК, итоги месяца и график активности <code>/activity</code>.</li>
-          <li>Добавлена отмена МП с указанием причины.</li>
+          <li>Появился личный кабинет в личных сообщениях (<code>/start</code>) со статистикой и логами за 7 дней.</li>
+          <li>Запустились авто-ТОП 10 в 13:00 и 21:00 МСК и автоматические итоги месяца.</li>
+          <li>При отмене МП бот теперь запрашивает и сохраняет причину.</li>
         </ul>
       </div>
     </div>
@@ -1024,7 +1009,7 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
       <div>
         <h3>Как сообщить об ошибке или предложить идею?</h3>
         <p>
-          Заполните короткую форму — это займёт пару минут. Все предложения и отчёты об ошибках попадают напрямую разработчику.
+          Заполните короткую форму - это займёт пару минут. Все предложения и сообщения об ошибках приходят напрямую разработчику.
         </p>
       </div>
       <a
@@ -1042,7 +1027,7 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
 
   <footer class="footer">
     <div>
-      Разработчик бота —
+      Разработчик бота -
       <a href="https://vk.com/id827241682" target="_blank" rel="noopener">Gleb Vortex (@gleb_vortex)</a>
     </div>
     <div>Обновлено: 12.12.2026</div>
