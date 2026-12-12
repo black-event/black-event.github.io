@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<title>Black Event</title>
+<meta name="theme-color" content="#201f1d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Black Event">
+<style>
+:root{
+  --bg:#f3f2f2; --surface:#ffffff; --surface2:#eae9e9; --card:#f8f4f4;
+  --text:#201f1d; --text2:#5f5c58; --text3:#8d8a85;
+  --gold:#b68235; --gold-deep:#7d5411; --gold-wash:#f6ecda;
+  --bad:#8a3a2a; --good:#4a6b2f; --divider:#d2d0cd; --hover:#efedea;
+  --head:"Verdana", Geneva, Tahoma, sans-serif;
+  --body:"Verdana", Geneva, Tahoma, sans-serif;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bot:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16120e; --surface:#201b16; --surface2:#2a2219; --card:#231e18;
+    --text:#ece7df; --text2:#aea79b; --text3:#847d72;
+    --gold:#d9a758; --gold-deep:#e0b877; --gold-wash:#33261a;
+    --bad:#e09070; --good:#9fbf74; --divider:#3a332b; --hover:#2b241c;
+  }
+}
+*{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--body);
+  font-size:16px; line-height:1.45; -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:none;
+}
+button{font-family:inherit; cursor:pointer; color:inherit;}
+input,textarea,select{font-family:inherit; font-size:16px;}
+.hidden{display:none !important;}
+
+/* ── шапка ── */
+header{
+  position:sticky; top:0; z-index:20;
+  padding:calc(var(--safe-top) + 14px) 20px 12px;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:saturate(160%) blur(14px);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--divider);
+  display:flex; align-items:baseline; justify-content:space-between;
+}
+header .brand{font-family:var(--head); font-size:26px; font-weight:700; letter-spacing:.3px;}
+header .sub{font-family:var(--head); font-size:12px; color:var(--text3); letter-spacing:2px; text-transform:uppercase;}
+
+main{padding:16px 16px calc(84px + var(--safe-bot)); max-width:680px; margin:0 auto;}
+
+/* ── карточки ── */
+.card{
+  background:var(--card); border:1px solid var(--divider);
+  border-radius:10px; padding:15px 16px; margin-bottom:12px;
+}
+.card h3{font-family:var(--head); font-size:21px; font-weight:600; line-height:1.15;}
+.meta{color:var(--text2); font-size:14px; margin-top:3px;}
+.row{display:flex; align-items:center; gap:8px;}
+.spacer{flex:1;}
+.tag{font-size:12px; padding:2px 9px; border-radius:20px; background:var(--surface2); color:var(--text2); white-space:nowrap;}
+.tag.gold{background:var(--gold-wash); color:var(--gold-deep);}
+.tag.good{color:var(--good); border:1px solid var(--good); background:transparent;}
+.tag.bad{color:var(--bad); border:1px solid var(--bad); background:transparent;}
+
+/* ── кнопки ── */
+.btn{
+  border:1px solid var(--divider); background:transparent; color:var(--text);
+  border-radius:8px; padding:10px 16px; font-family:var(--head); font-size:16px;
+  font-weight:600; transition:background .15s;
+}
+.btn:active{background:var(--hover);}
+.btn.primary{border-color:var(--gold); color:var(--gold-deep);}
+.btn.primary:active{background:var(--gold-wash);}
+.btn.danger{border-color:var(--bad); color:var(--bad);}
+.btn.solid{background:var(--gold); color:#fff; border-color:var(--gold);}
+.btn.block{width:100%;}
+.btn.sm{padding:7px 12px; font-size:14px;}
+.btns{display:flex; gap:8px; margin-top:12px;}
+
+.kicker{font-family:var(--head); font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--text3); margin-bottom:6px;}
+.title-xl{font-family:var(--head); font-size:40px; font-weight:700; line-height:1.05; margin-bottom:8px;}
+.muted{color:var(--text3); font-size:14px;}
+
+/* ── поля ── */
+label.field{display:block; margin-bottom:12px;}
+label.field span{display:block; font-size:13px; color:var(--text2); margin-bottom:5px;}
+.input{
+  width:100%; background:var(--surface); border:1px solid var(--divider);
+  border-radius:8px; padding:11px 12px; color:var(--text);
+}
+.input:focus{outline:none; border-color:var(--gold);}
+textarea.input{min-height:80px; resize:vertical;}
+
+/* ── чипы фильтра ── */
+.chips{display:flex; gap:8px; margin-bottom:14px;}
+.chip{
+  border:1px solid var(--divider); background:transparent; color:var(--text2);
+  border-radius:20px; padding:6px 16px; font-size:14px;
+}
+.chip.on{border-color:var(--gold); color:var(--gold-deep); background:var(--gold-wash);}
+
+/* ── нижняя навигация ── */
+nav.tabs{
+  position:fixed; left:0; right:0; bottom:0; z-index:20;
+  display:flex; padding:8px 8px calc(8px + var(--safe-bot));
+  background:color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter:saturate(160%) blur(14px);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-top:1px solid var(--divider);
+}
+nav.tabs button{
+  flex:1; background:none; border:none; color:var(--text3);
+  font-family:var(--head); font-size:13px; font-weight:600; padding:4px;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+}
+nav.tabs button .ic{font-size:19px; line-height:1;}
+nav.tabs button.on{color:var(--gold-deep);}
+
+/* ── статистика ── */
+.stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;}
+.stat{background:var(--card); border:1px solid var(--divider); border-radius:10px; padding:16px;}
+.stat .v{font-family:var(--head); font-size:32px; font-weight:700; color:var(--gold-deep);}
+.stat .l{font-size:13px; color:var(--text2);}
+.bars{display:flex; align-items:flex-end; gap:6px; height:120px; padding-top:8px;}
+.bars .b{flex:1; display:flex; flex-direction:column; align-items:center; gap:5px; height:100%; justify-content:flex-end;}
+.bars .b .fill{width:100%; background:var(--gold); border-radius:4px 4px 0 0; min-height:3px;}
+.bars .b .lab{font-size:11px; color:var(--text3);}
+
+/* ── модалка ── */
+.sheet-bg{position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.45); display:flex; align-items:flex-end;}
+.sheet{
+  background:var(--bg); width:100%; max-width:680px; margin:0 auto;
+  border-radius:16px 16px 0 0; padding:20px 18px calc(24px + var(--safe-bot));
+  max-height:92vh; overflow-y:auto;
+}
+.sheet h2{font-family:var(--head); font-size:26px; font-weight:700; margin-bottom:14px;}
+
+/* ── тосты ── */
+#toast{
+  position:fixed; left:50%; bottom:calc(96px + var(--safe-bot)); transform:translateX(-50%);
+  background:var(--text); color:var(--bg); padding:11px 18px; border-radius:24px;
+  font-size:14px; z-index:80; opacity:0; transition:opacity .2s; pointer-events:none; max-width:90%;
+}
+#toast.show{opacity:1;}
+
+.center-screen{min-height:70vh; display:flex; flex-direction:column; justify-content:center;}
+.code-box{
+  font-family:var(--head); font-size:34px; font-weight:700; letter-spacing:6px;
+  color:var(--gold-deep); background:var(--gold-wash); border:1px solid var(--gold);
+  border-radius:10px; padding:16px; text-align:center; margin:14px 0;
+}
+.step{display:flex; gap:12px; margin-bottom:14px;}
+.step .n{
+  flex:none; width:26px; height:26px; border-radius:50%; background:var(--gold-wash);
+  color:var(--gold-deep); font-family:var(--head); font-weight:700;
+  display:flex; align-items:center; justify-content:center; font-size:14px;
+}
+.step .t{font-size:15px; color:var(--text2);}
+.copy-line{
+  background:var(--surface); border:1px dashed var(--gold); border-radius:8px;
+  padding:12px 14px; font-family:var(--head); font-size:20px; font-weight:600;
+  color:var(--gold-deep); text-align:center; margin:10px 0; word-break:break-all;
+}
+.empty{text-align:center; color:var(--text3); padding:48px 20px; font-size:15px;}
+.spin{width:26px;height:26px;border:3px solid var(--divider);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;margin:20px auto;}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- ЭКРАН ВХОДА -->
+<div id="login" class="hidden">
+  <main>
+    <div class="center-screen">
+      <div class="kicker">VK Mini App · Web</div>
+      <div class="title-xl">Black Event</div>
+      <p class="muted">Мероприятия, наведён порядок. Лимиты, статистика и модерация — в одном месте.</p>
+      <div style="height:22px"></div>
+      <button class="btn primary block" onclick="requestCode()">Войти через бота</button>
+      <p class="muted" style="margin-top:14px; text-align:center">
+        Вход подтверждается кодом в чате сообщества
+      </p>
+      <div id="advanced" style="margin-top:26px">
+        <button class="btn sm" onclick="toggleServer()" style="border:none;color:var(--text3)">Изменить адрес сервера</button>
+        <div id="serverRow" class="hidden" style="margin-top:8px">
+          <input id="baseUrl" class="input" placeholder="напр. http://192.168.0.45:8010">
+          <p class="muted" style="margin-top:6px">Пусто — тот же адрес, где открыто приложение.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ЭКРАН КОДА -->
+<div id="pairing" class="hidden">
+  <main>
+    <div class="center-screen">
+      <div class="kicker">Подтверждение входа</div>
+      <div class="title-xl" style="font-size:30px">Отправьте код боту</div>
+
+      <div class="step"><div class="n">1</div><div class="t">Откройте чат <b id="chatName"></b> во ВКонтакте</div></div>
+      <div class="step"><div class="n">2</div><div class="t">Отправьте в чат это сообщение (нажмите, чтобы скопировать целиком):</div></div>
+      <div class="copy-line" id="copyLine" onclick="copyCmd()"></div>
+      <div class="step"><div class="n">3</div><div class="t">Бот подтвердит — приложение войдёт само</div></div>
+
+      <div class="row" style="justify-content:center; margin-top:8px">
+        <div class="spin" id="pairSpin"></div>
+      </div>
+      <p class="muted" style="text-align:center" id="pairHint">Ждём подтверждения…</p>
+      <button class="btn sm block" style="margin-top:18px" onclick="cancelPairing()">Отмена</button>
+    </div>
+  </main>
+</div>
+
+<!-- ПРИЛОЖЕНИЕ -->
+<div id="app" class="hidden">
+  <header>
+    <div>
+      <div class="brand">Black Event</div>
+      <div class="sub" id="hdrSub">Лента</div>
+    </div>
+    <button class="btn sm" onclick="logout()" style="border:none;color:var(--text3)">Выйти</button>
+  </header>
+
+  <main>
+    <!-- ЛЕНТА -->
+    <section id="tab-feed">
+      <div class="chips">
+        <button class="chip on" id="chip-active" onclick="setFilter('active')">Активные</button>
+        <button class="chip" id="chip-mine" onclick="setFilter('mine')">Мои</button>
+        <button class="btn sm primary spacer-btn" style="margin-left:auto" onclick="openCreate()">+ Создать</button>
+      </div>
+      <div id="feedList"></div>
+    </section>
+
+    <!-- СТАТИСТИКА -->
+    <section id="tab-stats" class="hidden">
+      <button type="button" class="btn primary block" style="margin-bottom:16px" onclick="location.href='recap/'">Мои итоги 2026 года →</button>
+      <div class="stat-grid" id="statCards"></div>
+      <div class="card">
+        <div class="kicker">Проведено за неделю</div>
+        <div class="bars" id="bars"></div>
+      </div>
+    </section>
+
+    <!-- ТОП -->
+    <section id="tab-top" class="hidden">
+      <div id="topList"></div>
+    </section>
+
+    <!-- ПРОФИЛЬ -->
+    <section id="tab-profile" class="hidden">
+      <div id="profileBody"></div>
+    </section>
+
+    <!-- АДМИН -->
+    <section id="tab-admin" class="hidden">
+      <div class="card">
+        <div class="kicker">Рассылка по беседам</div>
+        <textarea id="bcText" class="input" placeholder="Текст сообщения во все чаты"></textarea>
+        <button class="btn danger block" style="margin-top:10px" onclick="broadcast()">Отправить во все чаты</button>
+      </div>
+      <div class="card" id="dbStats"><div class="spin"></div></div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button class="on" id="nav-feed" onclick="go('feed')"><span class="ic">◆</span>Лента</button>
+    <button id="nav-stats" onclick="go('stats')"><span class="ic">▮</span>Статистика</button>
+    <button id="nav-top" onclick="go('top')"><span class="ic">★</span>Топ</button>
+    <button id="nav-profile" onclick="go('profile')"><span class="ic">●</span>Профиль</button>
+    <button id="nav-admin" class="hidden" onclick="go('admin')"><span class="ic">⚙</span>Админ</button>
+  </nav>
+</div>
+
+<div id="toast"></div>
+<div id="sheetHost"></div>
+
+<script src="client.js"></script>
+<script>
+"use strict";
+const CHAT_NAME = "CHILLI ADMINS | МЕРОПРИЯТИЯ";
+// ── тосты ──
+let toastT;
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"), 2600);
+}
+
+// ── экраны ──
+function show(id){
+  for(const s of ["login","pairing","app"]) document.getElementById(s).classList.add("hidden");
+  document.getElementById(id).classList.remove("hidden");
+}
+
+// ── вход ──
+function toggleServer(){ document.getElementById("serverRow").classList.toggle("hidden"); }
+
+let pairCode=null, pairTimer=null;
+async function requestCode(){
+  const b=document.getElementById("baseUrl").value.trim();
+  if(b) LS.setItem("be_base", b);
+  try{
+    const r=await api("/auth/code", {method:"POST", body:"{}"});
+    pairCode=r.code;
+    document.getElementById("chatName").textContent=CHAT_NAME;
+    document.getElementById("copyLine").textContent="/app "+pairCode;
+    show("pairing");
+    startPolling();
+  }catch(e){ toast(e.message); }
+}
+
+function copyCmd(){
+  const cmd="/app "+pairCode;
+  navigator.clipboard?.writeText(cmd).then(
+    ()=>toast("Скопировано: "+cmd),
+    ()=>toast("Скопируйте вручную: "+cmd)
+  );
+}
+
+function startPolling(){
+  stopPolling();
+  pairTimer=setInterval(async ()=>{
+    try{
+      const r=await api("/auth/code/"+pairCode);
+      if(r.status==="confirmed"){
+        stopPolling();
+        LS.setItem("be_token", r.token);
+        LS.setItem("be_user", JSON.stringify(r.user||{}));
+        enterApp();
+      }else if(r.status==="expired"||r.status==="not_found"||r.status==="used"){
+        stopPolling();
+        document.getElementById("pairSpin").classList.add("hidden");
+        document.getElementById("pairHint").textContent="Код недействителен — вернитесь и запросите новый.";
+      }
+    }catch(e){/* пробуем снова */}
+  }, 3000);
+}
+function stopPolling(){ if(pairTimer){ clearInterval(pairTimer); pairTimer=null; } }
+function cancelPairing(){ stopPolling(); show("login"); }
+
+function logout(){
+  stopPolling(); stopAutoRefresh();
+  LS.removeItem("be_token"); LS.removeItem("be_user");
+  show("login");
+}
+
+// ── навигация приложения ──
+let curTab="feed", curFilter="active", autoT=null, isAdmin=false;
+const TAB_NAMES={feed:"Лента", stats:"Статистика", top:"Топ", profile:"Профиль", admin:"Админ-панель"};
+
+function enterApp(){
+  if(location.hash==="#recap"){ location.replace("recap/"); return; }
+  const u=JSON.parse(LS.getItem("be_user")||"{}");
+  isAdmin=!!u.is_admin;
+  document.getElementById("nav-admin").classList.toggle("hidden", !isAdmin);
+  show("app");
+  go(location.hash==="#stats" ? "stats" : "feed");
+  startAutoRefresh();
+}
+
+function go(tab){
+  curTab=tab;
+  for(const t of ["feed","stats","top","profile","admin"]){
+    document.getElementById("tab-"+t).classList.toggle("hidden", t!==tab);
+    document.getElementById("nav-"+t).classList.toggle("on", t===tab);
+  }
+  document.getElementById("hdrSub").textContent=TAB_NAMES[tab];
+  refresh();
+}
+
+function startAutoRefresh(){ stopAutoRefresh(); autoT=setInterval(()=>refresh(true), 12000); }
+function stopAutoRefresh(){ if(autoT){ clearInterval(autoT); autoT=null; } }
+
+async function refresh(silent){
+  try{
+    if(curTab==="feed") await loadFeed();
+    else if(curTab==="stats") await loadStats();
+    else if(curTab==="top") await loadTop();
+    else if(curTab==="profile") await loadProfile();
+    else if(curTab==="admin") await loadAdmin();
+  }catch(e){ if(!silent) toast(e.message); }
+}
+
+// ── лента ──
+function setFilter(f){
+  curFilter=f;
+  document.getElementById("chip-active").classList.toggle("on", f==="active");
+  document.getElementById("chip-mine").classList.toggle("on", f==="mine");
+  loadFeed();
+}
+
+function esc(s){ return (s==null?"":String(s)).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+async function loadFeed(){
+  const list=document.getElementById("feedList");
+  const events=await api("/feed?filter="+curFilter);
+  if(!events.length){
+    list.innerHTML='<div class="empty">'+(curFilter==="mine"?"У вас пока нет мероприятий":"Активных мероприятий нет")+'</div>';
+    return;
+  }
+  list.innerHTML=events.map(ev=>{
+    const statusTag = ev.status==="done" ? '<span class="tag good">проведено</span>'
+      : ev.status==="cancelled" ? '<span class="tag bad">отменено</span>' : "";
+    const mineTag = ev.mine ? '<span class="tag gold">твоё</span>' : "";
+    const actions = (ev.status==="active") ? `
+      <div class="btns">
+        <button class="btn sm primary" onclick="doComplete(${ev.id})">Проведено</button>
+        <button class="btn sm danger" onclick="openCancel(${ev.id})">Отменить</button>
+      </div>` : "";
+    return `<div class="card">
+      <div class="row">
+        <h3>${esc(ev.name)}</h3><div class="spacer"></div>${mineTag}${statusTag}
+      </div>
+      <div class="meta">${esc(ev.place)} · в ${esc(ev.time)} МСК</div>
+      <div class="meta">Организатор: ${esc(ev.owner)}</div>
+      ${actions}
+    </div>`;
+  }).join("");
+}
+
+async function doComplete(id){
+  try{ const r=await api("/events/"+id+"/complete",{method:"POST",body:"{}"}); toast(r.detail||"Готово"); loadFeed(); }
+  catch(e){ toast(e.message); }
+}
+
+// ── статистика ──
+async function loadStats(){
+  const s=await api("/stats");
+  document.getElementById("statCards").innerHTML=`
+    <div class="stat"><div class="v">${s.total_events}</div><div class="l">Всего мероприятий</div></div>
+    <div class="stat"><div class="v">${s.total_users}</div><div class="l">Участников</div></div>`;
+  const act=await api("/stats/activity?days=7");
+  document.getElementById("bars").innerHTML=act.map(b=>`
+    <div class="b"><div class="fill" style="height:${Math.max(3,b.height)}%"></div>
+    <div class="lab">${esc(b.label)}</div></div>`).join("");
+}
+
+// ── топ ──
+async function loadTop(){
+  const rows=await api("/top");
+  const list=document.getElementById("topList");
+  if(!rows.length){ list.innerHTML='<div class="empty">Топ пока пуст</div>'; return; }
+  list.innerHTML=rows.map(r=>`
+    <div class="card"><div class="row">
+      <h3 style="color:var(--gold-deep); min-width:36px">${r.rank}</h3>
+      <div><div style="font-family:var(--head);font-size:19px;font-weight:600">${esc(r.name)}</div>
+      <div class="meta">${r.count} проведено</div></div>
+    </div></div>`).join("");
+}
+
+// ── профиль ──
+async function loadProfile(){
+  const m=await api("/me");
+  const body=document.getElementById("profileBody");
+  body.innerHTML=`
+    <div class="card">
+      <h3>${esc(m.user.name)}</h3>
+      <div class="meta">${m.user.is_admin?"Модератор":"Организатор"} · id${m.user.user_id}</div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat"><div class="v">${m.active_count}/${m.max_active}</div><div class="l">Активных МП</div></div>
+      <div class="stat"><div class="v">${m.total_created}</div><div class="l">Создано всего</div></div>
+      <div class="stat"><div class="v">${m.completed}</div><div class="l">Проведено</div></div>
+      <div class="stat"><div class="v">${m.cancelled}</div><div class="l">Отменено</div></div>
+    </div>
+    <button class="btn danger block" onclick="clearMine()">Снять свои активные МП</button>`;
+}
+async function clearMine(){
+  if(!confirm("Снять все свои активные мероприятия?")) return;
+  try{ const r=await api("/me/clear",{method:"POST",body:"{}"}); toast(r.detail||"Готово"); loadProfile(); }
+  catch(e){ toast(e.message); }
+}
+
+// ── админ ──
+async function loadAdmin(){
+  try{
+    const s=await api("/admin/dbstats");
+    document.getElementById("dbStats").innerHTML=`
+      <div class="kicker">База данных</div>
+      <div class="stat-grid" style="margin-top:8px">
+        <div class="stat"><div class="v">${s.events}</div><div class="l">Мероприятий</div></div>
+        <div class="stat"><div class="v">${s.users}</div><div class="l">Пользователей</div></div>
+        <div class="stat"><div class="v">${s.messages}</div><div class="l">Сообщений</div></div>
+        <div class="stat"><div class="v" style="font-size:22px">${esc(s.size)}</div><div class="l">Размер</div></div>
+      </div>`;
+  }catch(e){ document.getElementById("dbStats").innerHTML='<div class="meta">'+esc(e.message)+'</div>'; }
+}
+async function broadcast(){
+  const text=document.getElementById("bcText").value.trim();
+  if(!text){ toast("Введите текст"); return; }
+  if(!confirm("Отправить это сообщение во ВСЕ беседы?")) return;
+  try{ const r=await api("/admin/broadcast",{method:"POST",body:JSON.stringify({text})});
+    toast(r.detail||"Отправлено"); document.getElementById("bcText").value=""; }
+  catch(e){ toast(e.message); }
+}
+
+// ── модалка: создание ──
+function sheet(html){
+  document.getElementById("sheetHost").innerHTML=
+    `<div class="sheet-bg" onclick="if(event.target===this)closeSheet()"><div class="sheet">${html}</div></div>`;
+}
+function closeSheet(){ document.getElementById("sheetHost").innerHTML=""; }
+
+async function openCreate(){
+  let chats=[];
+  try{ chats=await api("/chats"); }catch(e){ toast(e.message); return; }
+  if(!chats.length){ toast("Бот не состоит ни в одной беседе"); return; }
+  const opts=chats.map(c=>`<option value="${c.peer_id}">${esc(c.title)}</option>`).join("");
+  sheet(`
+    <h2>Новое мероприятие</h2>
+    <label class="field"><span>Беседа</span><select id="c_peer" class="input">${opts}</select></label>
+    <label class="field"><span>Ник (1-я строка карточки)</span><input id="c_nick" class="input" placeholder="необязательно"></label>
+    <label class="field"><span>Название</span><input id="c_name" class="input" placeholder="Например: Мафия"></label>
+    <label class="field"><span>Время (ЧЧ:ММ, МСК)</span><input id="c_time" class="input" placeholder="19:50" inputmode="numeric"></label>
+    <label class="field"><span>Количество игроков</span><input id="c_players" class="input" placeholder="Например: 8"></label>
+    <div class="btns">
+      <button class="btn block" onclick="closeSheet()">Отмена</button>
+      <button class="btn primary block" onclick="submitCreate()">Опубликовать</button>
+    </div>`);
+}
+async function submitCreate(){
+  const body={
+    peer_id: parseInt(document.getElementById("c_peer").value,10),
+    nick: document.getElementById("c_nick").value.trim(),
+    name: document.getElementById("c_name").value.trim(),
+    time: document.getElementById("c_time").value.trim(),
+    players: document.getElementById("c_players").value.trim(),
+  };
+  if(!body.name||!body.time||!body.players){ toast("Заполните название, время и игроков"); return; }
+  try{ const r=await api("/events",{method:"POST",body:JSON.stringify(body)});
+    closeSheet(); toast(r.detail||"Создано"); setFilter("mine"); go("feed"); }
+  catch(e){ toast(e.message); }
+}
+
+// ── модалка: отмена с причиной ──
+function openCancel(id){
+  sheet(`
+    <h2>Отмена мероприятия</h2>
+    <label class="field"><span>Причина отмены</span>
+      <textarea id="x_reason" class="input" placeholder="Будет видно в чате"></textarea></label>
+    <div class="btns">
+      <button class="btn block" onclick="closeSheet()">Назад</button>
+      <button class="btn danger block" onclick="submitCancel(${id})">Отменить МП</button>
+    </div>`);
+}
+async function submitCancel(id){
+  const reason=document.getElementById("x_reason").value.trim();
+  if(!reason){ toast("Укажите причину"); return; }
+  try{ const r=await api("/events/"+id+"/cancel",{method:"POST",body:JSON.stringify({reason})});
+    closeSheet(); toast(r.detail||"Отменено"); loadFeed(); }
+  catch(e){ toast(e.message); }
+}
+
+// ── старт ──
+(function init(){
+  document.getElementById("baseUrl").value = LS.getItem("be_base")||"";
+  if(token()) enterApp(); else show("login");
+})();
+</script>
+</body>
+</html>

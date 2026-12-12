@@ -1,0 +1,35 @@
+"use strict";
+const LS = window.localStorage;
+
+// адрес API: сохранённый → иначе тот же origin (приложение отдаёт nginx с /app)
+function baseUrl(){
+  const saved = (LS.getItem("be_base")||"").trim().replace(/\/+$/,"");
+  if(saved) return saved;
+  // На домене API отдаёт тот же nginx — относительные пути (потом HTTPS).
+  // По IP в локальной сети статику отдаёт nginx на :80, а API слушает :8010 —
+  // обращаемся туда напрямую.
+  const h = location.hostname;
+  if(h.endsWith("duckdns.org") || h === "") return "";
+  if(h.endsWith("github.io")) return "https://api-blackevent.duckdns.org";
+  return location.protocol + "//" + h + ":8010";
+}
+function token(){ return LS.getItem("be_token") || ""; }
+
+async function api(path, opts={}){
+  const headers = opts.headers || {};
+  if(token()) headers["Authorization"] = "Bearer "+token();
+  if(opts.body) headers["Content-Type"] = "application/json";
+  let res;
+  try{
+    res = await fetch(baseUrl()+path, {...opts, headers});
+  }catch(e){
+    throw new Error("Нет связи с сервером");
+  }
+  if(res.status === 401){ if(headers.Authorization === "Bearer "+token()) logout(); throw new Error("Сессия истекла — войдите заново"); }
+  if(!res.ok){
+    let d=""; try{ d=(await res.json()).detail||""; }catch(_){}
+    throw new Error(d || ("Ошибка сервера ("+res.status+")"));
+  }
+  try{ return await res.json(); }catch(_){ return {}; }
+}
+
