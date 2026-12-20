@@ -1,4 +1,4 @@
-import {calendar,countdown,shortDate,percent,animate} from './moments.js'
+import {calendar,countdown,shortDate,percent,animate} from './moments.js?v=20261220'
 import {savePoster} from './poster.js'
 const $=q=>document.querySelector(q)
 const main=$('main')

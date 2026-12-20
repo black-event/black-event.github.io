@@ -19,7 +19,7 @@ export function countdown(payload,onOpen){
   <div class="label">До открытия итогов</div>
   <h1><span>ИТОГИ ГОДА</span><b>2026</b></h1>
   <div class="clock" role="timer">${['дни','часы','минуты','секунды'].map(unit=>`<div><strong>00</strong>${unit}</div>`).join('')}</div>
-  <p>20 декабря · 12:00 МСК</p></article>`
+  <p>25 декабря · 12:00 МСК</p></article>`
  const digits=document.querySelectorAll('.clock strong')
  let timer
  function tick(){
