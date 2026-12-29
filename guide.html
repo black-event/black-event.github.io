@@ -28,6 +28,19 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
 <meta name="twitter:image" content="https://black-event.github.io/og-preview.png" />
 <!-- Umami Analytics (privacy-friendly, cookie-free) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b4c20773-a8f1-448f-ba41-e7e046340157"></script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116230973', 'ym');
+
+    ym(116230973, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/116230973" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 <style>
   :root {
     --bg: #F6F7F8;
@@ -1018,7 +1031,7 @@ fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
         href="https://forms.gle/8kX27HJJ7rwGfYwS9"
         target="_blank"
         rel="noopener"
-        onclick="if (window.umami) umami.track('open_feedback');"
+        onclick="if (window.umami) umami.track('open_feedback'); if (window.ym) ym(116230973, 'reachGoal', 'open_feedback');"
       >
         Написать отзыв →
       </a>
@@ -1061,6 +1074,9 @@ function copyText(txt, msg) {
   if (window.umami) {
     umami.track(msg ? "copy_template" : "copy_command", { value: txt.trim() });
   }
+  if (window.ym) {
+    ym(116230973, "reachGoal", msg ? "copy_template" : "copy_command", { value: txt.trim() });
+  }
 }
 
 function demoDone() {
@@ -1070,6 +1086,7 @@ function demoDone() {
   document.getElementById("demoBtns").style.display = "none";
   document.getElementById("demoReset").style.display = "inline-block";
   if (window.umami) umami.track("demo_done");
+  if (window.ym) ym(116230973, "reachGoal", "demo_done");
 }
 function demoCancel() {
   const st = document.getElementById("demoStatus");
@@ -1078,6 +1095,7 @@ function demoCancel() {
   document.getElementById("demoBtns").style.display = "none";
   document.getElementById("demoReset").style.display = "inline-block";
   if (window.umami) umami.track("demo_cancel");
+  if (window.ym) ym(116230973, "reachGoal", "demo_cancel");
 }
 function demoReset() {
   const st = document.getElementById("demoStatus");
