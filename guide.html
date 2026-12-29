@@ -1,1122 +1,1328 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8" />
-<script>
-fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
-  .then(function (r) { return r.ok ? r.json() : null; })
-  .then(function (cfg) { if (cfg && cfg.mode !== "guide") window.location.replace("./"); })
-  .catch(function () {});
-</script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Black Event - Справка по работе с ботом</title>
-<meta name="description" content="Пошаговая инструкция по работе с ботом Black Event: как создать МП, какие команды использовать и когда приходят отчёты." />
-<meta name="theme-color" content="#FFDD2D" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<meta property="og:type" content="website" />
-<meta property="og:locale" content="ru_RU" />
-<meta property="og:site_name" content="Black Event • CHILLI" />
-<meta property="og:url" content="https://black-event.github.io/" />
-<meta property="og:title" content="Black Event - Справка по работе с ботом" />
-<meta property="og:description" content="Как создать МП за 4 строки, какие команды доступны, когда приходят отчёты и что делать при ошибках." />
-<meta property="og:image" content="https://black-event.github.io/og-preview.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Black Event - Справка по работе с ботом" />
-<meta name="twitter:description" content="Как создать МП за 4 строки, какие команды доступны, когда приходят отчёты и что делать при ошибках." />
-<meta name="twitter:image" content="https://black-event.github.io/og-preview.png" />
-<!-- Umami Analytics (privacy-friendly, cookie-free) -->
-<script defer src="https://cloud.umami.is/script.js" data-website-id="b4c20773-a8f1-448f-ba41-e7e046340157"></script>
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
+  <meta charset="UTF-8" />
+  <script>
+    fetch("site-config.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (cfg) { if (cfg && cfg.mode !== "guide") window.location.replace("./"); })
+      .catch(function () {});
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Black Event — Онбординг и справка по боту</title>
+  <meta name="description" content="Пошаговый онбординг для новичков по боту Black Event: быстрый старт за 2 минуты, конструктор заявки МП, команды, расписание отчётов и FAQ." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="Black Event • CHILLI" />
+  <meta property="og:url" content="https://docs.blackevent.dev/" />
+  <meta property="og:title" content="Black Event — Онбординг и справка по боту" />
+  <meta property="og:description" content="Быстрый старт за 2 минуты: как создать МП, какие команды использовать и когда приходят отчёты." />
+  <meta property="og:image" content="https://black-event.github.io/og-preview.png" />
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b4c20773-a8f1-448f-ba41-e7e046340157"></script>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
     })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116230973', 'ym');
-
     ym(116230973, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/116230973" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
-<style>
-  :root {
-    --bg: #F6F7F8;
-    --surface: #FFFFFF;
-    --surface-2: #F2F4F7;
-    --border: #E6E8EC;
-    --text: #191C1F;
-    --text-2: #5F697A;
-    --text-3: #8F99A8;
-    --brand: #FFDD2D;
-    --brand-hover: #FCC521;
-    --brand-text: #191C1F;
-    --blue: #126DF7;
-    --blue-bg: #EBF3FF;
-    --green: #12B76A;
-    --green-bg: #ECFDF3;
-    --red: #E53935;
-    --red-bg: #FEE4E2;
-    --amber: #D97706;
-    --amber-bg: #FEF3C7;
-    --purple: #7C3AED;
-    --purple-bg: #F3E8FF;
-    --shadow: 0 2px 12px rgba(16, 24, 40, 0.04);
-    --shadow-md: 0 8px 28px rgba(16, 24, 40, 0.07);
-    --radius: 18px;
-    --radius-sm: 12px;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-  }
-  [data-theme="dark"] {
-    --bg: #0E1015;
-    --surface: #161A22;
-    --surface-2: #1E2430;
-    --border: #2A3140;
-    --text: #F2F4F7;
-    --text-2: #9CA6B8;
-    --text-3: #6C7689;
-    --blue: #5A9BFF;
-    --blue-bg: rgba(90, 155, 255, 0.14);
-    --green: #32D583;
-    --green-bg: rgba(50, 213, 131, 0.14);
-    --red: #F97066;
-    --red-bg: rgba(249, 112, 102, 0.14);
-    --amber: #FBBF24;
-    --amber-bg: rgba(251, 191, 36, 0.14);
-    --purple: #A78BFA;
-    --purple-bg: rgba(167, 139, 250, 0.14);
-    --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/116230973" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  /* Nav */
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-inner {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 12px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 800;
-    font-size: 16px;
-    text-decoration: none;
-    color: var(--text);
-    letter-spacing: -0.02em;
-  }
-  .brand-logo {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    background: var(--brand);
-    color: var(--brand-text);
-    display: grid;
-    place-items: center;
-    font-weight: 900;
-    font-size: 16px;
-  }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .nav-link {
-    text-decoration: none;
-    color: var(--text-2);
-    font-size: 13.5px;
-    font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 9px;
-    transition: all 0.15s;
-  }
-  .nav-link:hover { background: var(--surface-2); color: var(--text); }
-  @media (max-width: 740px) { .nav-links { display: none; } }
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F7F8FA;
+      --surface-2: #EEF1F5;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --text: #0F172A;
+      --text-2: #475569;
+      --text-3: #94A3B8;
+      --accent: #0071E3;
+      --accent-hover: #0062C4;
+      --accent-soft: #EFF6FF;
+      --green: #16A34A;
+      --green-soft: #F0FDF4;
+      --green-border: #BBF7D0;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, monospace;
+    }
 
-  .btn {
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    padding: 8px 14px;
-    border-radius: 10px;
-    font-size: 13.5px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    text-decoration: none;
-    transition: all 0.15s;
-  }
-  .btn:hover { background: var(--surface-2); }
-  .btn-primary {
-    background: var(--brand);
-    border-color: var(--brand);
-    color: var(--brand-text);
-  }
-  .btn-primary:hover { background: var(--brand-hover); }
+    html[data-theme="dark"] {
+      --bg: #0B0D11;
+      --surface: #13161D;
+      --surface-2: #1B202A;
+      --border: #232936;
+      --border-strong: #323B4D;
+      --text: #F8FAFC;
+      --text-2: #94A3B8;
+      --text-3: #64748B;
+      --accent: #3B82F6;
+      --accent-hover: #2563EB;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --green: #22C55E;
+      --green-soft: rgba(34, 197, 94, 0.12);
+      --green-border: rgba(34, 197, 94, 0.28);
+      --red: #F87171;
+      --red-soft: rgba(248, 113, 113, 0.12);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+    }
 
-  /* Container */
-  .wrap {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 32px 20px 64px;
-  }
+    html {
+      background: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+    }
 
-  /* Hero */
-  .hero {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    padding: 40px 36px;
-    box-shadow: var(--shadow-md);
-    margin-bottom: 28px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::after {
-    content: "";
-    position: absolute;
-    right: -60px;
-    top: -60px;
-    width: 240px;
-    height: 240px;
-    background: radial-gradient(circle, rgba(255, 221, 45, 0.28) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  @media (max-width: 640px) { .hero { padding: 28px 20px; } }
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    color: var(--text-2);
-    margin-bottom: 16px;
-  }
-  .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
-  .hero h1 {
-    margin: 0 0 12px;
-    font-size: clamp(26px, 4vw, 38px);
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-  }
-  .hero p {
-    margin: 0 0 24px;
-    font-size: 15.5px;
-    color: var(--text-2);
-    max-width: 680px;
-  }
-  .hero-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
+    body {
+      min-height: 100svh;
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  /* Sections */
-  section { margin-bottom: 36px; scroll-margin-top: 76px; }
-  .sec-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
-  }
-  .sec-title {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .sec-num {
-    width: 28px;
-    height: 28px;
-    border-radius: 9px;
-    background: var(--brand);
-    color: var(--brand-text);
-    font-size: 14px;
-    font-weight: 800;
-    display: inline-grid;
-    place-items: center;
-  }
+    a { color: inherit; text-decoration: none; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text);
+    }
 
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 22px 24px;
-    box-shadow: var(--shadow);
-  }
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-  /* Two-column create event showcase */
-  .split {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  @media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
 
-  .template-box {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 16px;
-    font-family: var(--mono);
-    font-size: 13.5px;
-    line-height: 1.7;
-    margin: 12px 0 14px;
-    white-space: pre-line;
-  }
-  .steps-list {
-    margin: 14px 0 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 14px;
-    color: var(--text-2);
-  }
-  .steps-list li {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-  }
-  .step-dot {
-    min-width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--surface-2);
-    color: var(--text);
-    font-size: 12px;
-    font-weight: 700;
-    display: grid;
-    place-items: center;
-    margin-top: 1px;
-  }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
 
-  /* Interactive VK card demo */
-  .vk-card {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px;
-    font-size: 14px;
-  }
-  .vk-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-  .vk-ava {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: var(--brand);
-    color: var(--brand-text);
-    font-weight: 800;
-    display: grid;
-    place-items: center;
-    font-size: 14px;
-  }
-  .vk-name { font-weight: 700; font-size: 14px; }
-  .vk-time { font-size: 11.5px; color: var(--text-3); }
-  .vk-body {
-    line-height: 1.55;
-    margin-bottom: 14px;
-  }
-  .vk-status {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 8px;
-    font-size: 12.5px;
-    font-weight: 700;
-    margin-top: 6px;
-  }
-  .vk-status.active { background: var(--blue-bg); color: var(--blue); }
-  .vk-status.done { background: var(--green-bg); color: var(--green); }
-  .vk-status.cancel { background: var(--red-bg); color: var(--red); }
-  .vk-btns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .vk-btn {
-    border: none;
-    border-radius: 10px;
-    padding: 9px 12px;
-    font-size: 13.5px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.1s, opacity 0.15s;
-  }
-  .vk-btn:active { transform: scale(0.98); }
-  .vk-btn.green { background: #4BB34B; color: #fff; }
-  .vk-btn.red { background: #E64646; color: #fff; }
-  .vk-reset {
-    margin-top: 10px;
-    font-size: 12px;
-    color: var(--blue);
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 0;
-    font-weight: 600;
-  }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
 
-  /* Command grid */
-  .cmd-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-  @media (max-width: 720px) { .cmd-grid { grid-template-columns: 1fr; } }
-  .cmd-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 15px 17px;
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    transition: border-color 0.15s, transform 0.12s;
-  }
-  .cmd-item:hover { border-color: var(--text-3); transform: translateY(-1px); }
-  .cmd-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .cmd-code {
-    font-family: var(--mono);
-    font-size: 13.5px;
-    font-weight: 700;
-    background: var(--surface-2);
-    color: var(--text);
-    padding: 4px 9px;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  .cmd-tag {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 999px;
-  }
-  .cmd-tag.dm { background: var(--blue-bg); color: var(--blue); }
-  .cmd-tag.all { background: var(--green-bg); color: var(--green); }
-  .cmd-tag.adm { background: var(--purple-bg); color: var(--purple); }
-  .cmd-desc {
-    font-size: 13.5px;
-    color: var(--text-2);
-    margin: 0;
-  }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--text);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
 
-  /* Schedule cards */
-  .sched-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-  }
-  @media (max-width: 860px) { .sched-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px) { .sched-grid { grid-template-columns: 1fr; } }
-  .sched-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 18px;
-    box-shadow: var(--shadow);
-  }
-  .sched-time {
-    font-family: var(--mono);
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--blue);
-    margin-bottom: 6px;
-  }
-  .sched-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
-  .sched-desc { font-size: 13px; color: var(--text-2); }
+    .brand-pill {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
 
-  /* Search */
-  .search-input {
-    width: 260px;
-    max-width: 100%;
-    padding: 8px 14px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    font-size: 13.5px;
-    outline: none;
-  }
-  .search-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-bg); }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-2);
+    }
 
-  /* Notice */
-  .notice-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-  @media (max-width: 720px) { .notice-grid { grid-template-columns: 1fr; } }
-  .notice {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--brand);
-    border-radius: 14px;
-    padding: 16px 18px;
-  }
-  .notice strong { display: block; margin-bottom: 4px; font-size: 14.5px; }
-  .notice p { margin: 0; font-size: 13.5px; color: var(--text-2); }
+    .nav a { transition: color 0.15s ease; white-space: nowrap; }
+    .nav a:hover { color: var(--text); }
 
-  /* FAQ */
-  .faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .faq-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: var(--shadow);
-    overflow: hidden;
-  }
-  .faq-item summary {
-    padding: 15px 18px;
-    font-weight: 700;
-    font-size: 14.5px;
-    cursor: pointer;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary::after {
-    content: "+";
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--text-3);
-    transition: transform 0.15s;
-  }
-  .faq-item[open] summary::after { content: "−"; color: var(--text); }
-  .faq-answer {
-    padding: 0 18px 16px;
-    font-size: 13.5px;
-    color: var(--text-2);
-    line-height: 1.6;
-  }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .theme-btn:hover { background: var(--surface-2); }
 
-  /* Changelog */
-  .changelog {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .cl-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px 18px;
-    box-shadow: var(--shadow);
-  }
-  .cl-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
-    flex-wrap: wrap;
-  }
-  .cl-date {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    color: var(--text-2);
-  }
-  .cl-ver {
-    font-size: 12px;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--blue-bg);
-    color: var(--blue);
-  }
-  .cl-list {
-    margin: 0;
-    padding-left: 18px;
-    font-size: 13.5px;
-    color: var(--text-2);
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
+    /* Hero */
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
 
-  /* Feedback banner */
-  .feedback-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 26px 28px;
-    box-shadow: var(--shadow-md);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-  .feedback-card h3 {
-    margin: 0 0 6px;
-    font-size: 19px;
-    letter-spacing: -0.02em;
-  }
-  .feedback-card p {
-    margin: 0;
-    font-size: 14px;
-    color: var(--text-2);
-    max-width: 580px;
-  }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
 
-  /* Footer */
-  .footer {
-    margin-top: 48px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-size: 13px;
-    color: var(--text-2);
-  }
-  .footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
-  .footer a:hover { text-decoration: underline; }
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
 
-  /* Toast */
-  .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--text);
-    color: var(--surface);
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.2s ease;
-    z-index: 100;
-  }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-</style>
+    h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      max-width: 720px;
+      margin-bottom: 14px;
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      color: var(--text-2);
+      max-width: 660px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: var(--surface); border-color: var(--border-strong); }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+    .btn-primary:hover { opacity: 0.9; background: var(--text); border-color: var(--text); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .sec-kicker {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .sec-sub {
+      font-size: 14.5px;
+      color: var(--text-2);
+      margin-top: 6px;
+      max-width: 640px;
+    }
+
+    /* Interactive Onboarding Checklist */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+    }
+
+    .progress-bar {
+      width: 140px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .check-card.done {
+      border-color: var(--green-border);
+      background: var(--green-soft);
+    }
+
+    .check-toggle {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .check-card.done .check-toggle {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .check-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .check-desc {
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+
+    .check-link {
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .check-link:hover { text-decoration: underline; }
+
+    /* Split layout for Builder + VK Preview */
+    .split {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .card-soft { background: var(--surface); }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .card-sub {
+      font-size: 13.5px;
+      color: var(--text-2);
+      margin-bottom: 18px;
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-2);
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--accent); background: var(--bg); }
+
+    .template-box {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      line-height: 1.65;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    .steps-mini {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+
+    .steps-mini li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .mini-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* VK Card Preview */
+    .vk-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .vk-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .vk-ava {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    .vk-name { font-size: 14px; font-weight: 600; }
+    .vk-time { font-size: 12px; color: var(--text-3); }
+
+    .vk-body {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .vk-status {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .vk-status.active { background: var(--accent-soft); color: var(--accent); }
+    .vk-status.done { background: var(--green-soft); color: var(--green); }
+    .vk-status.cancel { background: var(--red-soft); color: var(--red); }
+
+    .vk-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .vk-btn {
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: none;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .vk-btn.green { background: var(--green); color: #FFFFFF; }
+    .vk-btn.red { background: var(--red-soft); color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 25%, transparent); }
+
+    .vk-reset {
+      margin-top: 8px;
+      width: 100%;
+      padding: 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .limit-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Commands */
+    .cmd-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--bg); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+
+    .search-input {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      width: 220px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); background: var(--bg); }
+
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .cmd-item {
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .cmd-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .cmd-code {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .cmd-code:hover { text-decoration: underline; }
+
+    .cmd-tag {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+    .cmd-tag.adm { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
+
+    .cmd-desc { font-size: 13.5px; color: var(--text-2); }
+
+    /* Schedule */
+    .sched-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .sched-card {
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .sched-time {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .sched-title { font-size: 15.5px; font-weight: 600; margin-bottom: 4px; }
+    .sched-desc { font-size: 13.5px; color: var(--text-2); }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details.faq-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      background: var(--bg);
+    }
+
+    details.faq-item summary {
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; font-family: var(--mono); font-size: 18px; color: var(--text-3); }
+    details.faq-item[open] summary::after { content: "−"; }
+
+    .faq-answer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text-2);
+      line-height: 1.65;
+    }
+
+    /* Feedback */
+    .feedback-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 24px 26px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .feedback-box h3 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+    .feedback-box p { font-size: 14px; color: var(--text-2); max-width: 560px; }
+
+    /* Footer */
+    footer {
+      padding: 28px 0 calc(28px + env(safe-area-inset-bottom, 0px));
+      font-size: 13px;
+      color: var(--text-3);
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-meta { font-size: 12px; color: var(--text-3); }
+    .footer-meta a { text-decoration: underline; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 820px) {
+      .container { padding: 0 20px; }
+      .topbar-inner {
+        height: auto;
+        padding-top: 14px;
+        padding-bottom: 12px;
+        flex-wrap: wrap;
+        row-gap: 10px;
+      }
+      .nav {
+        order: 3;
+        width: 100%;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      .nav a {
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+      .hero { padding: 36px 0 32px; }
+      section { padding: 36px 0; }
+      .checklist, .split, .cmd-grid, .sched-grid { grid-template-columns: 1fr; }
+      .builder-grid { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
+      .cmd-controls { width: 100%; }
+      .card { padding: 20px; }
+    }
+  </style>
 </head>
 <body>
-
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="#">
-      <span class="brand-logo">B</span>
-      <span>Black Event</span>
-    </a>
-    <div class="nav-links">
-      <a class="nav-link" href="#start">Подготовка</a>
-      <a class="nav-link" href="#create">Создать МП</a>
-      <a class="nav-link" href="#commands">Команды</a>
-      <a class="nav-link" href="#schedule">Отчёты</a>
-      <a class="nav-link" href="#admin">Админам</a>
-      <a class="nav-link" href="#faq">Частые вопросы</a>
-    </div>
-    <button id="themeBtn" class="btn" onclick="toggleTheme()">🌙 Тема</button>
-  </div>
-</nav>
-
-<main class="wrap">
-  <header class="hero">
-    <div class="pill"><span class="pill-dot"></span> Сервер CHILLI • Версия 2.0</div>
-    <h1>Как пользоваться ботом Black Event</h1>
-    <p>
-      Бот помогает проводить мероприятия (МП) в беседах ВКонтакте. Он превращает вашу заявку в карточку с кнопками,
-      считает статистику, составляет рейтинг организаторов и выгружает отчёты за 7 или 15 дней.
-    </p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#create">Как создать МП</a>
-      <a class="btn" href="#commands">Список команд</a>
-      <a class="btn" href="#faq">Решить проблему</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">B</span>
+        <span>Black Event</span>
+        <span class="brand-pill">Docs</span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#start">Быстрый старт</a>
+        <a href="#create">Создать МП</a>
+        <a href="#commands">Команды</a>
+        <a href="#schedule">Отчёты</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button id="themeBtn" class="theme-btn" type="button" onclick="toggleTheme()">Тёмная тема</button>
     </div>
   </header>
 
-  <!-- 1. BEFORE START -->
-  <section id="start">
-    <div class="sec-head">
-      <h2 class="sec-title"><span class="sec-num">1</span> Что нужно сделать перед началом работы?</h2>
-    </div>
-    <div class="notice-grid">
-      <div class="notice">
-        <strong>Подпишитесь на сообщество бота</strong>
-        <p>
-          Подпишитесь на <a href="https://vk.com/club235351758" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;text-decoration:none;">сообщество Black Event</a>.
-          Без подписки бот не примет вашу заявку в беседе. Сразу после подписки всё заработает.
+  <main>
+    <div class="container">
+      <div class="hero">
+        <div class="hero-badge"><span class="hero-dot"></span> Сервер CHILLI · Версия 2.0</div>
+        <h1>Онбординг по боту Black Event</h1>
+        <p class="hero-lead">
+          Всё, что нужно новичку, чтобы за 2 минуты начать проводить мероприятия (МП) в беседах ВКонтакте:
+          подготовка, конструктор заявки, список команд и ответы на частые вопросы.
         </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#start">Начать по шагам</a>
+          <a class="btn" href="#create">Собрать заявку МП</a>
+          <a class="btn" href="#commands">Все команды</a>
+        </div>
       </div>
-      <div class="notice">
-        <strong>Откройте личные сообщения с ботом</strong>
-        <p>
-          Перейдите в <a href="https://vk.me/club235351758" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;text-decoration:none;">диалог с ботом</a>
-          и нажмите «Начать». После этого вы сможете открывать личный кабинет и получать уведомления.
-        </p>
-      </div>
-    </div>
-  </section>
 
-  <!-- 2. CREATE EVENT -->
-  <section id="create">
-    <div class="sec-head">
-      <h2 class="sec-title"><span class="sec-num">2</span> Как создать и провести мероприятие?</h2>
-    </div>
-    <div class="split">
-      <div class="card">
-        <strong style="font-size:16px;">Отправьте в беседу 4 строки</strong>
-        <p style="margin:6px 0 0; font-size:13.5px; color:var(--text-2);">
-          Напишите каждое поле с новой строки: ник, название МП, время в формате <code>ЧЧ:ММ</code> и число игроков.
-          Если указанное время сегодня уже прошло, бот перенесёт мероприятие на завтра.
-        </p>
-        <div id="mpTemplate" class="template-box">Gleb_Vortex
+      <!-- 1. INTERACTIVE CHECKLIST -->
+      <section id="start">
+        <div class="sec-top">
+          <div>
+            <div class="sec-kicker">Шаг 1 · Подготовка</div>
+            <h2>Быстрый старт за 2 минуты</h2>
+            <p class="sec-sub">Отмечай пункты по мере выполнения — прогресс сохраняется в браузере.</p>
+          </div>
+          <div class="progress-wrap">
+            <span id="progressText">0 из 4</span>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+        </div>
+
+        <div class="checklist" id="checklist">
+          <div class="check-card" data-step="sub">
+            <button class="check-toggle" type="button" aria-label="Отметить шаг"></button>
+            <div>
+              <div class="check-title">1. Подпишись на сообщество бота</div>
+              <div class="check-desc">
+                Перейди в <a class="check-link" href="https://vk.com/club235351758" target="_blank" rel="noopener">сообщество Black Event</a> и подпишись — без подписки бот не примет заявку в беседе.
+              </div>
+            </div>
+          </div>
+
+          <div class="check-card" data-step="dm">
+            <button class="check-toggle" type="button" aria-label="Отметить шаг"></button>
+            <div>
+              <div class="check-title">2. Открой ЛС с ботом</div>
+              <div class="check-desc">
+                Зайди в <a class="check-link" href="https://vk.me/club235351758" target="_blank" rel="noopener">диалог с ботом</a> и нажми «Начать», чтобы работали личный кабинет и уведомления.
+              </div>
+            </div>
+          </div>
+
+          <div class="check-card" data-step="mp">
+            <button class="check-toggle" type="button" aria-label="Отметить шаг"></button>
+            <div>
+              <div class="check-title">3. Отправь первую заявку в беседу</div>
+              <div class="check-desc">
+                Собери 4 строки в конструкторе ниже и отправь их в беседу — бот сам оформит карточку с кнопками.
+              </div>
+            </div>
+          </div>
+
+          <div class="check-card" data-step="cab">
+            <button class="check-toggle" type="button" aria-label="Отметить шаг"></button>
+            <div>
+              <div class="check-title">4. Проверь личный кабинет</div>
+              <div class="check-desc">
+                Напиши боту в ЛС <code>/start</code>, чтобы смотреть свою статистику и выгружать логи за 7 дней.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. INTERACTIVE BUILDER + LIVE VK PREVIEW -->
+      <section id="create">
+        <div class="sec-top">
+          <div>
+            <div class="sec-kicker">Шаг 2 · Мероприятия</div>
+            <h2>Конструктор заявки МП</h2>
+            <p class="sec-sub">Заполни поля — получишь готовый текст из 4 строк и увидишь, как бот оформит его в чате.</p>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="card">
+            <h3>Собери свою заявку</h3>
+            <p class="card-sub">Каждое поле отправляется с новой строки. Если время сегодня уже прошло, бот перенесёт МП на завтра.</p>
+
+            <div class="builder-grid">
+              <div class="field">
+                <label for="fNick">Твой ник</label>
+                <input id="fNick" type="text" value="Gleb_Vortex" oninput="syncTemplate()" />
+              </div>
+              <div class="field">
+                <label for="fTitle">Название МП</label>
+                <input id="fTitle" type="text" value="Король дигла" oninput="syncTemplate()" />
+              </div>
+              <div class="field">
+                <label for="fTime">Время (МСК)</label>
+                <input id="fTime" type="text" value="20:30" oninput="syncTemplate()" />
+              </div>
+              <div class="field">
+                <label for="fPlayers">Игроков</label>
+                <input id="fPlayers" type="text" value="30 игроков" oninput="syncTemplate()" />
+              </div>
+            </div>
+
+            <div id="mpTemplate" class="template-box">Gleb_Vortex
 Король дигла
 20:30
 30 игроков</div>
-        <button class="btn btn-primary" onclick="copyText(document.getElementById('mpTemplate').textContent, 'Шаблон скопирован')">Скопировать шаблон</button>
-        <ul class="steps-list">
-          <li><span class="step-dot">1</span><span>Бот оформит карточку с номером <strong>#ID</strong>, вашим упоминанием и двумя кнопками, а исходное сообщение удалит.</span></li>
-          <li><span class="step-dot">2</span><span>Когда МП закончится, нажмите <strong>«Проведено»</strong> - оно попадёт в вашу статистику. Кнопка открывается за 1 час до времени начала и остаётся активной после старта. Например, для МП в 20:30 её можно нажать с 19:30. Администраторы бота могут закрыть карточку в любое время.</span></li>
-          <li><span class="step-dot">3</span><span>Если МП сорвалось, нажмите <strong>«Отменить»</strong> и следующим сообщением напишите причину. Бот обновит статус карточки.</span></li>
-        </ul>
-      </div>
+            <button class="btn btn-primary" type="button" onclick="copyText(document.getElementById('mpTemplate').textContent, 'Шаблон скопирован')">Скопировать заявку</button>
 
-      <div class="card">
-        <strong style="font-size:16px;">Как выглядит карточка в беседе</strong>
-        <p style="margin:6px 0 14px; font-size:13.5px; color:var(--text-2);">
-          Нажмите на кнопки ниже - так бот отреагирует в реальном чате.
-        </p>
-        <div class="vk-card">
-          <div class="vk-head">
-            <div class="vk-ava">B</div>
-            <div>
-              <div class="vk-name">Black Event</div>
-              <div class="vk-time">только что</div>
+            <ul class="steps-mini">
+              <li><span class="mini-num">1</span><span>Бот создаст карточку <strong>#ID</strong> с кнопками, а твоё исходное сообщение удалит.</span></li>
+              <li><span class="mini-num">2</span><span>Кнопка <strong>«Проведено»</strong> открывается за 1 час до начала (для 20:30 — с 19:30).</span></li>
+              <li><span class="mini-num">3</span><span>Если МП отменилось — жми <strong>«Отменить»</strong> и следующим сообщением напиши причину.</span></li>
+            </ul>
+          </div>
+
+          <div class="card card-soft">
+            <h3>Как это будет выглядеть в ВК</h3>
+            <p class="card-sub">Попробуй нажать на кнопки прямо здесь — так бот реагирует в реальной беседе.</p>
+
+            <div class="vk-card">
+              <div class="vk-head">
+                <div class="vk-ava">B</div>
+                <div>
+                  <div class="vk-name">Black Event</div>
+                  <div class="vk-time">только что</div>
+                </div>
+              </div>
+              <div class="vk-body">
+                <div><strong>Мероприятие #14385</strong></div>
+                <div>Организатор: <span id="pNick">Gleb_Vortex</span></div>
+                <div>Название: <span id="pTitle">Король дигла</span></div>
+                <div>Время: <span id="pTime">20:30</span> • <span id="pPlayers">30 игроков</span></div>
+                <div id="demoStatus" class="vk-status active">Активно</div>
+              </div>
+              <div id="demoBtns" class="vk-btns">
+                <button class="vk-btn green" type="button" onclick="demoDone()">Проведено</button>
+                <button class="vk-btn red" type="button" onclick="demoCancel()">Отменить</button>
+              </div>
+              <button id="demoReset" class="vk-reset" type="button" style="display:none;" onclick="demoReset()">↻ Сбросить пример</button>
+            </div>
+
+            <div class="limit-note">
+              <strong>Лимит активных МП:</strong> одновременно можно держать не больше <strong>2 активных карточек</strong>.
+              Если забыл закрыть старые — просто отправь <code>/clear_my</code>.
             </div>
           </div>
-          <div class="vk-body">
-            <div><strong>Мероприятие #14385</strong></div>
-            <div>Организатор: Gleb_Vortex</div>
-            <div>Название: Король дигла</div>
-            <div>Время: 20:30 • 30 игроков</div>
-            <div id="demoStatus" class="vk-status active">Активно</div>
+        </div>
+      </section>
+
+      <!-- 3. COMMANDS -->
+      <section id="commands">
+        <div class="sec-top">
+          <div>
+            <div class="sec-kicker">Шаг 3 · Шпаргалка</div>
+            <h2>Команды бота</h2>
+            <p class="sec-sub">Нажми на команду, чтобы скопировать. В беседах бот удаляет сообщение с командой после ответа.</p>
           </div>
-          <div id="demoBtns" class="vk-btns">
-            <button class="vk-btn green" onclick="demoDone()">Проведено</button>
-            <button class="vk-btn red" onclick="demoCancel()">Отменить</button>
+          <div class="cmd-controls">
+            <div class="tabs" role="tablist">
+              <button class="tab active" type="button" data-role="all" onclick="setCmdTab('all', this)">Все</button>
+              <button class="tab" type="button" data-role="user" onclick="setCmdTab('user', this)">Пользователям</button>
+              <button class="tab" type="button" data-role="admin" onclick="setCmdTab('admin', this)">Админам</button>
+            </div>
+            <input id="cmdSearch" class="search-input" type="search" placeholder="Поиск команды..." oninput="filterCmds()" />
           </div>
-          <button id="demoReset" class="vk-reset" style="display:none;" onclick="demoReset()">↻ Сбросить пример</button>
         </div>
-        <p style="margin:14px 0 0; font-size:13px; color:var(--text-2);">
-          <strong>Ограничение:</strong> одновременно можно держать не больше <strong>2 активных МП</strong>.
-          Пока вы не закроете хотя бы одно из них, бот не даст создать третье. Если забыли закрыть старые карточки, отправьте <code>/clear_my</code>.
-        </p>
-      </div>
-    </div>
-  </section>
 
-  <!-- 3. USER COMMANDS -->
-  <section id="commands">
-    <div class="sec-head">
-      <h2 class="sec-title"><span class="sec-num">3</span> Какие команды доступны всем пользователям?</h2>
-      <input id="cmdSearch" class="search-input" type="text" placeholder="Найти команду..." oninput="filterCmds()" />
-    </div>
-    <p style="margin:-6px 0 16px; font-size:14px; color:var(--text-2);">
-      Нажмите на команду, чтобы скопировать её. В беседах бот сам удаляет сообщение с командой после ответа.
-    </p>
-    <div class="cmd-grid" id="userCmds">
-      <div class="cmd-item" data-search="/start личный кабинет лс статистика логи 7 дней">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/start')">/start</span>
-          <span class="cmd-tag dm">Только в ЛС</span>
-        </div>
-        <p class="cmd-desc">Открывает личный кабинет. Внутри две кнопки: «Моя статистика» и «Логи» - выгрузка ваших МП за 7 дней текстом или файлом <code>.txt</code>.</p>
-      </div>
-      <div class="cmd-item" data-search="/mylogs /my_logs логи файл 15 дней отчет">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/mylogs')">/mylogs</span>
-          <span class="cmd-tag all">Везде</span>
-        </div>
-        <p class="cmd-desc">Присылает <code>.txt</code> файл с отчётом за последние <strong>15 дней</strong>. Внутри сводка по проведённым и отменённым МП, средняя длительность, частые форматы и полный список карточек.</p>
-      </div>
-      <div class="cmd-item" data-search="/astats /стата персональная статистика">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/astats')">/astats</span>
-          <span class="cmd-tag dm">Только в ЛС</span>
-        </div>
-        <p class="cmd-desc">Показывает вашу статистику: число проведённых МП, место в рейтинге и самый частый формат. Также работает команда <code>/стата</code>.</p>
-      </div>
-      <div class="cmd-item" data-search="/stats топ 5 популярных мероприятий">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/stats')">/stats</span>
-          <span class="cmd-tag all">Везде</span>
-        </div>
-        <p class="cmd-desc">Показывает ТОП-5 самых популярных названий мероприятий за текущую неделю.</p>
-      </div>
-      <div class="cmd-item" data-search="/clear_my очистить удалить свои активные мп">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/clear_my')">/clear_my</span>
-          <span class="cmd-tag all">Везде</span>
-        </div>
-        <p class="cmd-desc">Удаляет все ваши незавершённые МП из списка активных. Они не засчитываются в статистику, а вы снова можете создавать новые карточки.</p>
-      </div>
-      <div class="cmd-item" data-search="/id vk id узнать чат">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/id')">/id</span>
-          <span class="cmd-tag all">Везде</span>
-        </div>
-        <p class="cmd-desc">Показывает номер текущей беседы, а в личных сообщениях - ваш ID ВКонтакте.</p>
-      </div>
-      <div class="cmd-item" data-search="/staff администраторы разработчик список">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/staff')">/staff</span>
-          <span class="cmd-tag all">Везде</span>
-        </div>
-        <p class="cmd-desc">Показывает разработчика и список действующих администраторов бота.</p>
-      </div>
-      <div class="cmd-item" data-search="/app код привязка приложение">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/app ')">/app &lt;код&gt;</span>
-          <span class="cmd-tag all">Везде</span>
-        </div>
-        <p class="cmd-desc">Привязывает ваш аккаунт ВКонтакте к приложению по коду из экрана входа. Пример: <code>/app 123456</code>.</p>
-      </div>
-    </div>
-  </section>
+        <div class="cmd-grid" id="cmdGrid">
+          <div class="cmd-item" data-role="user" data-search="/start личный кабинет лс статистика логи 7 дней">
+            <div class="cmd-top"><span class="cmd-code" onclick="copyText('/start')">/start</span><span class="cmd-tag">Только в ЛС</span></div>
+            <p class="cmd-desc">Открывает личный кабинет: «Моя статистика» и «Логи» за 7 дней текстом или <code>.txt</code>.</p>
+          </div>
+          <div class="cmd-item" data-role="user" data-search="/mylogs /my_logs логи файл 15 дней отчет">
+            <div class="cmd-top"><span class="cmd-code" onclick="copyText('/mylogs')">/mylogs</span><span class="cmd-tag">Везде</span></div>
+            <p class="cmd-desc">Присылает <code>.txt</code> файл с отчётом за последние <strong>15 дней</strong>: сводка, длительность и список карточек.</p>
+          </div>
+          <div class="cmd-item" data-role="user" data-search="/astats /стата персональная статистика">
+            <div class="cmd-top"><span class="cmd-code" onclick="copyText('/astats')">/astats</span><span class="cmd-tag">Только в ЛС</span></div>
+            <p class="cmd-desc">Показывает число проведённых МП, место в рейтинге и частый формат. Также работает <code>/стата</code>.</p>
+          </div>
+          <div class="cmd-item" data-role="user" data-search="/stats топ 5 популярных мероприятий">
+            <div class="cmd-top"><span class="cmd-code" onclick="copyText('/stats')">/stats</span><span class="cmd-tag">Везде</span></div>
+            <p class="cmd-desc">Показывает ТОП-5 самых популярных названий МП за текущую неделю.</p>
+          </div>
+          <div class="cmd-item" data-role="user" data-search="/clear_my очистить удалить свои активные мп">
+            <div class="cmd-top"><span class="cmd-code" onclick="copyText('/clear_my')">/clear_my</span><span class="cmd-tag">Везде</span></div>
+            <p class="cmd-desc">Очищает все твои незавершённые МП из активных, чтобы можно было создавать новые.</p>
+          </div>
+          <div class="cmd-item" data-role="user" data-search="/id vk id узнать чат">
+            <div class="cmd-top"><span class="cmd-code" onclick="copyText('/id')">/id</span><span class="cmd-tag">Везде</span></div>
+            <p class="cmd-desc">Показывает ID текущей беседы, а в личных сообщениях — твой ID ВКонтакте.</p>
+          </div>
+          <div class="cmd-item" data-role="user" data-search="/staff администраторы разработчик список">
+            <div class="cmd-top"><span class="cmd-code" onclick="copyText('/staff')">/staff</span><span class="cmd-tag">Везде</span></div>
+            <p class="cmd-desc">Показывает разработчика и список действующих администраторов бота.</p>
+          </div>
+          <div class="cmd-item" data-role="user" data-search="/app код привязка приложение">
+            <div class="cmd-top"><span class="cmd-code" onclick="copyText('/app ')">/app &lt;код&gt;</span><span class="cmd-tag">Везде</span></div>
+            <p class="cmd-desc">Привязывает аккаунт ВКонтакте к приложению по коду. Пример: <code>/app 123456</code>.</p>
+          </div>
 
-  <!-- 4. SCHEDULE -->
-  <section id="schedule">
-    <div class="sec-head">
-      <h2 class="sec-title"><span class="sec-num">4</span> Когда приходят автоматические отчёты и рейтинги?</h2>
-    </div>
-    <p style="margin:-6px 0 16px; font-size:14px; color:var(--text-2);">
-      Бот отправляет отчёты сам по московскому времени (МСК). Запускать их вручную не нужно.
-    </p>
-    <div class="sched-grid">
-      <div class="sched-card">
-        <div class="sched-time">Каждый день • 00:00</div>
-        <div class="sched-title">Итоги дня</div>
-        <div class="sched-desc">Бот присылает в беседу число проведённых и отменённых МП за сутки. После этого статистика за новый день начинает считаться с нуля.</div>
-      </div>
-      <div class="sched-card">
-        <div class="sched-time">Каждый день • 13:00 и 21:00</div>
-        <div class="sched-title">Авто-ТОП 10</div>
-        <div class="sched-desc">В беседе появляется рейтинг 10 самых активных организаторов среди участников этого чата.</div>
-      </div>
-      <div class="sched-card">
-        <div class="sched-time">Понедельник • 00:00</div>
-        <div class="sched-title">Обновление топа МП</div>
-        <div class="sched-desc">Рейтинг популярных названий МП из команды <code>/stats</code> сбрасывается и начинает собираться за новую неделю.</div>
-      </div>
-      <div class="sched-card">
-        <div class="sched-time">Конец месяца • 23:59 и 1-е • 00:00</div>
-        <div class="sched-title">Итоги месяца</div>
-        <div class="sched-desc">В последний день месяца бот публикует итоговый ТОП-10, а 1-го числа в 00:00 рейтинг начинает считаться заново.</div>
-      </div>
-    </div>
-  </section>
+          <div class="cmd-item" data-role="admin" data-search="/top топ рейтинг администраторы">
+            <div class="cmd-top"><span class="cmd-code" onclick="copyText('/top')">/top</span><span class="cmd-tag adm">Админы</span></div>
+            <p class="cmd-desc">Показывает текущий ТОП-10 активных организаторов среди участников беседы.</p>
+          </div>
+          <div class="cmd-item" data-role="admin" data-search="/get номер информация мп id">
+            <div class="cmd-top"><span class="cmd-code" onclick="copyText('/get ')">/get &lt;ID&gt;</span><span class="cmd-tag adm">Админы</span></div>
+            <p class="cmd-desc">Подробная информация о МП по номеру: организатор, время, статус и кто закрыл. Пример: <code>/get 14385</code>.</p>
+          </div>
+          <div class="cmd-item" data-role="admin" data-search="/zov созыв всех отметить пинг">
+            <div class="cmd-top"><span class="cmd-code" onclick="copyText('/zov ')">/zov [текст]</span><span class="cmd-tag adm">Админы</span></div>
+            <p class="cmd-desc">Отмечает всех участников беседы; если дописать текст — добавит его к объявлению.</p>
+          </div>
+          <div class="cmd-item" data-role="admin" data-search="/del удалить мп id">
+            <div class="cmd-top"><span class="cmd-code" onclick="copyText('/del ')">/del &lt;ID&gt;</span><span class="cmd-tag adm">Админы</span></div>
+            <p class="cmd-desc">Полностью удаляет мероприятие по его номеру. Пример: <code>/del 14385</code>.</p>
+          </div>
+          <div class="cmd-item" data-role="admin" data-search="/clear удалить сообщение ответ">
+            <div class="cmd-top"><span class="cmd-code" onclick="copyText('/clear')">/clear</span><span class="cmd-tag adm">Админы</span></div>
+            <p class="cmd-desc">Удаляет выбранное сообщение в беседе для всех (отправь в ответ на нужное сообщение).</p>
+          </div>
+          <div class="cmd-item" data-role="admin" data-search="/clear_active очистить активные мп пользователя">
+            <div class="cmd-top"><span class="cmd-code" onclick="copyText('/clear_active ')">/clear_active [@юзер]</span><span class="cmd-tag adm">Админы</span></div>
+            <p class="cmd-desc">Удаляет активные МП выбранного участника (без аргумента — у всех участников).</p>
+          </div>
+          <div class="cmd-item" data-role="admin" data-search="/kick /кик исключить">
+            <div class="cmd-top"><span class="cmd-code" onclick="copyText('/kick ')">/kick | /кик</span><span class="cmd-tag adm">Админы</span></div>
+            <p class="cmd-desc">Исключает участника из беседы по упоминанию, ID или ответу на сообщение.</p>
+          </div>
+          <div class="cmd-item" data-role="admin" data-search="/checksub подписка таблица сообщество">
+            <div class="cmd-top"><span class="cmd-code" onclick="copyText('/checksub')">/checksub</span><span class="cmd-tag adm">Админы</span></div>
+            <p class="cmd-desc">Сверяет участников из таблицы с подписчиками сообщества и показывает, кто ещё не подписан.</p>
+          </div>
+        </div>
+      </section>
 
-  <!-- 5. ADMIN COMMANDS -->
-  <section id="admin">
-    <div class="sec-head">
-      <h2 class="sec-title"><span class="sec-num">5</span> Какие команды есть у администраторов?</h2>
-    </div>
-    <p style="margin:-6px 0 16px; font-size:14px; color:var(--text-2);">
-      Эти команды доступны только администраторам бота. Список можно посмотреть командой <code>/staff</code>.
-    </p>
-    <div class="cmd-grid" id="adminCmds">
-      <div class="cmd-item" data-search="/top топ рейтинг администраторы">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/top')">/top</span>
-          <span class="cmd-tag adm">Админы</span>
+      <!-- 4. SCHEDULE -->
+      <section id="schedule">
+        <div class="sec-top">
+          <div>
+            <div class="sec-kicker">Шаг 4 · Автоматика</div>
+            <h2>Расписание отчётов и рейтингов (МСК)</h2>
+            <p class="sec-sub">Всё приходит автоматически — запускать вручную ничего не нужно.</p>
+          </div>
         </div>
-        <p class="cmd-desc">Показывает текущий ТОП-10 активных организаторов среди участников беседы.</p>
-      </div>
-      <div class="cmd-item" data-search="/get номер информация мп id">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/get ')">/get &lt;ID&gt;</span>
-          <span class="cmd-tag adm">Админы</span>
+        <div class="sched-grid">
+          <div class="sched-card">
+            <div class="sched-time">Каждый день · 00:00</div>
+            <div class="sched-title">Итоги дня</div>
+            <div class="sched-desc">Сводка проведённых и отменённых МП за сутки, после чего счётчик дня обнуляется.</div>
+          </div>
+          <div class="sched-card">
+            <div class="sched-time">Каждый день · 13:00 и 21:00</div>
+            <div class="sched-title">Авто-ТОП 10</div>
+            <div class="sched-desc">Рейтинг 10 самых активных организаторов среди участников беседы.</div>
+          </div>
+          <div class="sched-card">
+            <div class="sched-time">Понедельник · 00:00</div>
+            <div class="sched-title">Обновление топа МП</div>
+            <div class="sched-desc">Рейтинг популярных названий МП из <code>/stats</code> начинает собираться за новую неделю.</div>
+          </div>
+          <div class="sched-card">
+            <div class="sched-time">Конец месяца · 23:59 / 1-е · 00:00</div>
+            <div class="sched-title">Итоги месяца</div>
+            <div class="sched-desc">Публикуется финальный ТОП-10 месяца, а 1-го числа рейтинг сбрасывается.</div>
+          </div>
         </div>
-        <p class="cmd-desc">Показывает подробную информацию о мероприятии по его номеру: организатор, время, статус и кто его закрыл. Пример: <code>/get 14385</code>.</p>
-      </div>
-      <div class="cmd-item" data-search="/zov созыв всех отметить пинг">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/zov ')">/zov [текст]</span>
-          <span class="cmd-tag adm">Админы</span>
-        </div>
-        <p class="cmd-desc">Отмечает всех участников беседы. Если дописать текст после команды, бот добавит его к объявлению.</p>
-      </div>
-      <div class="cmd-item" data-search="/del удалить мп id">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/del ')">/del &lt;ID&gt;</span>
-          <span class="cmd-tag adm">Админы</span>
-        </div>
-        <p class="cmd-desc">Полностью удаляет мероприятие по его номеру. Пример: <code>/del 14385</code>.</p>
-      </div>
-      <div class="cmd-item" data-search="/clear удалить сообщение ответ">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/clear')">/clear</span>
-          <span class="cmd-tag adm">Админы</span>
-        </div>
-        <p class="cmd-desc">Удаляет выбранное сообщение в беседе для всех. Нажмите «Ответить» на нужное сообщение и отправьте <code>/clear</code>.</p>
-      </div>
-      <div class="cmd-item" data-search="/clear_active очистить активные мп пользователя">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/clear_active ')">/clear_active [@юзер]</span>
-          <span class="cmd-tag adm">Админы</span>
-        </div>
-        <p class="cmd-desc">Удаляет активные мероприятия выбранного пользователя. Если отправить команду просто как <code>/clear_active</code>, удалятся все активные МП всех участников.</p>
-      </div>
-      <div class="cmd-item" data-search="/kick /кик исключить">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/kick ')">/kick | /кик</span>
-          <span class="cmd-tag adm">Админы</span>
-        </div>
-        <p class="cmd-desc">Исключает участника из беседы. Укажите его упоминание или ID после команды, либо ответьте командой на его сообщение.</p>
-      </div>
-      <div class="cmd-item" data-search="/checksub подписка таблица сообщество">
-        <div class="cmd-top">
-          <span class="cmd-code" onclick="copyText('/checksub')">/checksub</span>
-          <span class="cmd-tag adm">Админы</span>
-        </div>
-        <p class="cmd-desc">Сверяет список участников из таблицы с подписчиками сообщества и показывает, кто ещё не подписан на бота.</p>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- 6. FAQ -->
-  <section id="faq">
-    <div class="sec-head">
-      <h2 class="sec-title"><span class="sec-num">6</span> Что делать, если что-то пошло не так?</h2>
-    </div>
-    <div class="faq-list">
-      <details class="faq-item" open>
-        <summary>Почему бот не создал карточку МП из моего сообщения?</summary>
-        <div class="faq-answer">
-          Обычно причина одна из трёх:
-          <br>1. <strong>Нет подписки.</strong> Подпишитесь на сообщество Black Event, иначе бот не примет заявку.
-          <br>2. <strong>Неверный формат.</strong> В сообщении должно быть 4 строки - каждая с новой строки (Ник, Название, Время, Количество игроков).
-          <br>3. <strong>Уже есть 2 активных МП.</strong> Бот не даст создать третье, пока не закрыто хотя бы одно старое. Закройте карточки кнопками или отправьте <code>/clear_my</code>.
+      <!-- 5. FAQ -->
+      <section id="faq">
+        <div class="sec-top">
+          <div>
+            <div class="sec-kicker">Шаг 5 · Помощь</div>
+            <h2>Частые вопросы</h2>
+          </div>
         </div>
-      </details>
-      <details class="faq-item">
-        <summary>Почему не нажимается кнопка «Проведено»?</summary>
-        <div class="faq-answer">
-          Проверьте два условия:
-          <br>1. <strong>Время начала.</strong> Кнопка открывается за 1 час до времени из карточки и остаётся доступной после начала МП. Например, если МП назначено на 20:30, нажать «Проведено» можно с 19:30.
-          <br>2. <strong>Автор карточки.</strong> Закрыть МП может только его создатель или администратор бота.
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Почему бот не создал карточку из моего сообщения?</summary>
+            <div class="faq-answer">
+              Обычно причина одна из трёх:<br>
+              1. <strong>Нет подписки</strong> на <a class="check-link" href="https://vk.com/club235351758" target="_blank" rel="noopener">сообщество Black Event</a>.<br>
+              2. <strong>Неверный формат</strong> — должно быть ровно 4 строки (Ник, Название, Время, Игроки).<br>
+              3. <strong>Уже есть 2 активных МП</strong> — закрой старые кнопками или отправь <code>/clear_my</code>.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Почему не нажимается кнопка «Проведено»?</summary>
+            <div class="faq-answer">
+              Кнопка открывается за <strong>1 час до времени начала</strong> (например, для 20:30 — с 19:30), и нажать её может только автор карточки или администратор бота.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Как выгрузить свои мероприятия для отчёта?</summary>
+            <div class="faq-answer">
+              Отправь <code>/mylogs</code> в беседу или ЛС — придёт <code>.txt</code> файл за последние <strong>15 дней</strong>. Для быстрого просмотра за 7 дней напиши в ЛС <code>/start</code> → «Логи».
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Я ошибся при заполнении карточки — как исправить?</summary>
+            <div class="faq-answer">
+              Отредактировать уже созданную карточку нельзя: нажми «Отменить», укажи причиной «Ошибка в данных» и отправь заявку заново.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Почему бот не удаляет моё сообщение после команды?</summary>
+            <div class="faq-answer">
+              У бота нет прав администратора в этой беседе. Выдай права администратора в настройках чата ВК.
+            </div>
+          </details>
         </div>
-      </details>
-      <details class="faq-item">
-        <summary>Как выгрузить свои мероприятия для отчёта?</summary>
-        <div class="faq-answer">
-          Отправьте <code>/mylogs</code> в любой беседе с ботом или в личные сообщения. Бот пришлёт <code>.txt</code> файл за последние <strong>15 дней</strong> со сводкой, длительностью каждого МП и разбивкой по дням.
-          <br>Для быстрого просмотра за 7 дней напишите боту в личные сообщения <code>/start</code> и нажмите «Логи».
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Почему бот не удаляет моё сообщение после создания МП или команды?</summary>
-        <div class="faq-answer">
-          У бота нет прав администратора в этой беседе. Выдайте боту права администратора в настройках чата ВКонтакте - без них ВКонтакте не разрешает удалять чужие сообщения.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Я ошибся при заполнении карточки. Как её исправить?</summary>
-        <div class="faq-answer">
-          Изменить уже созданную карточку нельзя. Нажмите «Отменить», напишите причиной «Ошибка в данных» и отправьте заявку заново.
-        </div>
-      </details>
-    </div>
-  </section>
+      </section>
 
-  <!-- 7. CHANGELOG -->
-  <section id="changelog">
-    <div class="sec-head">
-      <h2 class="sec-title"><span class="sec-num">7</span> Что нового в последних обновлениях?</h2>
-    </div>
-    <div class="changelog">
-      <div class="cl-item">
-        <div class="cl-head">
-          <span class="cl-date">Декабрь 2026</span>
-          <span class="cl-ver">v2.0</span>
-          <strong>Логи за 15 дней, обновлённая справка и автовосстановление</strong>
+      <!-- FEEDBACK -->
+      <section style="border-bottom:none;">
+        <div class="feedback-box">
+          <div>
+            <h3>Нашёл баг или есть идея для бота?</h3>
+            <p>Заполни короткую форму — все сообщения приходят напрямую разработчику.</p>
+          </div>
+          <a
+            class="btn btn-primary"
+            href="https://forms.gle/8kX27HJJ7rwGfYwS9"
+            target="_blank"
+            rel="noopener"
+            onclick="if (window.umami) umami.track('open_feedback'); if (window.ym) ym(116230973, 'reachGoal', 'open_feedback');"
+          >
+            Написать отзыв →
+          </a>
         </div>
-        <ul class="cl-list">
-          <li>Появилась команда <code>/mylogs</code> - выгрузка подробного <code>.txt</code> отчёта за 15 дней.</li>
-          <li>Заработало автоматическое восстановление: если бот внезапно остановится, он перезапустится сам в течение минуты.</li>
-          <li>Обновилась справка по боту - с пошаговыми инструкциями, примером карточки и поиском по командам.</li>
-          <li>Добавлено регулярное резервное копирование данных.</li>
-        </ul>
-      </div>
-      <div class="cl-item">
-        <div class="cl-head">
-          <span class="cl-date">Осень 2026</span>
-          <span class="cl-ver">v1.5</span>
-          <strong>Личный кабинет, рейтинги и причины отмены</strong>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <div>Разработчик — <a href="https://vk.com/id827241682" target="_blank" rel="noopener" style="color:var(--text-2);font-weight:500;">Gleb Vortex (@gleb_vortex)</a></div>
+        <div class="footer-links">
+          <a href="https://blackevent.dev">blackevent.dev</a>
+          <a href="https://status.blackevent.dev">status</a>
+          <a href="https://vdp.blackevent.dev">vdp</a>
         </div>
-        <ul class="cl-list">
-          <li>Появился личный кабинет в личных сообщениях (<code>/start</code>) со статистикой и логами за 7 дней.</li>
-          <li>Запустились авто-ТОП 10 в 13:00 и 21:00 МСК и автоматические итоги месяца.</li>
-          <li>При отмене МП бот теперь запрашивает и сохраняет причину.</li>
-        </ul>
       </div>
-    </div>
-  </section>
-
-  <!-- FEEDBACK -->
-  <section id="feedback">
-    <div class="feedback-card">
-      <div>
-        <h3>Как сообщить об ошибке или предложить идею?</h3>
-        <p>
-          Заполните короткую форму - это займёт пару минут. Все предложения и сообщения об ошибках приходят напрямую разработчику.
-        </p>
+      <div class="footer-meta">
+        Обновлено: 29.12.2026 · Сайт использует <a href="https://yandex.ru/legal/metrica_termsofuse/" target="_blank" rel="noopener">Яндекс Метрику</a> (cookie и обезличенную статистику посещений) для улучшения работы сервиса.
       </div>
-      <a
-        class="btn btn-primary"
-        style="padding: 11px 18px; font-size: 14px;"
-        href="https://forms.gle/8kX27HJJ7rwGfYwS9"
-        target="_blank"
-        rel="noopener"
-        onclick="if (window.umami) umami.track('open_feedback'); if (window.ym) ym(116230973, 'reachGoal', 'open_feedback');"
-      >
-        Написать отзыв →
-      </a>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div>
-      Разработчик бота -
-      <a href="https://vk.com/id827241682" target="_blank" rel="noopener">Gleb Vortex (@gleb_vortex)</a>
-    </div>
-    <div>Обновлено: 29.12.2026</div>
-    <div style="flex-basis: 100%; font-size: 12px; color: var(--text-3); margin-top: 6px;">
-      Сайт использует <a href="https://yandex.ru/legal/metrica_termsofuse/" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">Яндекс Метрику</a> (cookie и обезличенную статистику посещений) для анализа и улучшения работы сервиса.
     </div>
   </footer>
-</main>
 
-<div id="toast" class="toast">Скопировано</div>
+  <div id="toast" class="toast">Скопировано</div>
 
-<script>
-function initTheme() {
-  const saved = localStorage.getItem("be_guide_theme") || "light";
-  document.documentElement.setAttribute("data-theme", saved);
-  document.getElementById("themeBtn").textContent = saved === "dark" ? "☀️ Тема" : "🌙 Тема";
-}
-function toggleTheme() {
-  const cur = document.documentElement.getAttribute("data-theme") || "light";
-  localStorage.setItem("be_guide_theme", cur === "dark" ? "light" : "dark");
-  initTheme();
-}
+  <script>
+    function initTheme() {
+      var saved = localStorage.getItem("be_guide_theme") || "light";
+      document.documentElement.setAttribute("data-theme", saved);
+      document.getElementById("themeBtn").textContent = saved === "dark" ? "Светлая тема" : "Тёмная тема";
+    }
+    function toggleTheme() {
+      var cur = document.documentElement.getAttribute("data-theme") || "light";
+      localStorage.setItem("be_guide_theme", cur === "dark" ? "light" : "dark");
+      initTheme();
+    }
 
-let toastTimer;
-function showToast(msg) {
-  const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
-}
-function copyText(txt, msg) {
-  navigator.clipboard.writeText(txt).then(() => showToast(msg || "Скопировано: " + txt.trim()));
-  if (window.umami) {
-    umami.track(msg ? "copy_template" : "copy_command", { value: txt.trim() });
-  }
-  if (window.ym) {
-    ym(116230973, "reachGoal", msg ? "copy_template" : "copy_command", { value: txt.trim() });
-  }
-}
+    // Onboarding checklist persistence
+    var CHECK_KEY = "be_onboard_steps_v1";
+    function loadChecklist() {
+      var done = {};
+      try { done = JSON.parse(localStorage.getItem(CHECK_KEY) || "{}"); } catch (e) {}
+      var cards = document.querySelectorAll(".check-card");
+      var count = 0;
+      cards.forEach(function (card) {
+        var id = card.dataset.step;
+        var isDone = !!done[id];
+        card.classList.toggle("done", isDone);
+        card.querySelector(".check-toggle").textContent = isDone ? "✓" : "";
+        if (isDone) count++;
+      });
+      var total = cards.length;
+      document.getElementById("progressText").textContent = count === total ? "Готово! " + count + " из " + total : count + " из " + total;
+      document.getElementById("progressFill").style.width = Math.round((count / total) * 100) + "%";
+    }
+    document.querySelectorAll(".check-card .check-toggle").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var card = btn.closest(".check-card");
+        var id = card.dataset.step;
+        var done = {};
+        try { done = JSON.parse(localStorage.getItem(CHECK_KEY) || "{}"); } catch (e) {}
+        done[id] = !done[id];
+        localStorage.setItem(CHECK_KEY, JSON.stringify(done));
+        loadChecklist();
+      });
+    });
 
-function demoDone() {
-  const st = document.getElementById("demoStatus");
-  st.className = "vk-status done";
-  st.textContent = "✅ МП проведено • засчитано в статистику";
-  document.getElementById("demoBtns").style.display = "none";
-  document.getElementById("demoReset").style.display = "inline-block";
-  if (window.umami) umami.track("demo_done");
-  if (window.ym) ym(116230973, "reachGoal", "demo_done");
-}
-function demoCancel() {
-  const st = document.getElementById("demoStatus");
-  st.className = "vk-status cancel";
-  st.textContent = "⛔ Отменено • причина: «Недостаточно игроков»";
-  document.getElementById("demoBtns").style.display = "none";
-  document.getElementById("demoReset").style.display = "inline-block";
-  if (window.umami) umami.track("demo_cancel");
-  if (window.ym) ym(116230973, "reachGoal", "demo_cancel");
-}
-function demoReset() {
-  const st = document.getElementById("demoStatus");
-  st.className = "vk-status active";
-  st.textContent = "⏳ Активно";
-  document.getElementById("demoBtns").style.display = "grid";
-  document.getElementById("demoReset").style.display = "none";
-}
+    // Interactive template builder
+    function syncTemplate() {
+      var nick = document.getElementById("fNick").value.trim() || "Gleb_Vortex";
+      var title = document.getElementById("fTitle").value.trim() || "Король дигла";
+      var time = document.getElementById("fTime").value.trim() || "20:30";
+      var players = document.getElementById("fPlayers").value.trim() || "30 игроков";
+      document.getElementById("mpTemplate").textContent = nick + "\n" + title + "\n" + time + "\n" + players;
+      document.getElementById("pNick").textContent = nick;
+      document.getElementById("pTitle").textContent = title;
+      document.getElementById("pTime").textContent = time;
+      document.getElementById("pPlayers").textContent = players;
+    }
 
-function filterCmds() {
-  const q = document.getElementById("cmdSearch").value.trim().toLowerCase();
-  document.querySelectorAll(".cmd-item").forEach(el => {
-    const hay = (el.dataset.search + " " + el.textContent).toLowerCase();
-    el.style.display = !q || hay.includes(q) ? "" : "none";
-  });
-}
+    // Toast & Copy
+    var toastTimer;
+    function showToast(msg) {
+      var el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1800);
+    }
+    function copyText(txt, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { showToast(msg || "Скопировано: " + txt.trim()); });
+      }
+      if (window.umami) umami.track(msg ? "copy_template" : "copy_command", { value: txt.trim() });
+      if (window.ym) ym(116230973, "reachGoal", msg ? "copy_template" : "copy_command", { value: txt.trim() });
+    }
 
-initTheme();
-</script>
+    // Demo card
+    function demoDone() {
+      var st = document.getElementById("demoStatus");
+      st.className = "vk-status done";
+      st.textContent = "Проведено • засчитано в статистику";
+      document.getElementById("demoBtns").style.display = "none";
+      document.getElementById("demoReset").style.display = "block";
+      if (window.umami) umami.track("demo_done");
+      if (window.ym) ym(116230973, "reachGoal", "demo_done");
+    }
+    function demoCancel() {
+      var st = document.getElementById("demoStatus");
+      st.className = "vk-status cancel";
+      st.textContent = "Отменено • причина: «Недостаточно игроков»";
+      document.getElementById("demoBtns").style.display = "none";
+      document.getElementById("demoReset").style.display = "block";
+      if (window.umami) umami.track("demo_cancel");
+      if (window.ym) ym(116230973, "reachGoal", "demo_cancel");
+    }
+    function demoReset() {
+      var st = document.getElementById("demoStatus");
+      st.className = "vk-status active";
+      st.textContent = "Активно";
+      document.getElementById("demoBtns").style.display = "grid";
+      document.getElementById("demoReset").style.display = "none";
+    }
+
+    // Commands tabs + search
+    var activeRole = "all";
+    function setCmdTab(role, btn) {
+      activeRole = role;
+      document.querySelectorAll(".tabs .tab").forEach(function (t) { t.classList.remove("active"); });
+      btn.classList.add("active");
+      filterCmds();
+    }
+    function filterCmds() {
+      var q = document.getElementById("cmdSearch").value.trim().toLowerCase();
+      document.querySelectorAll(".cmd-item").forEach(function (el) {
+        var roleOk = activeRole === "all" || el.dataset.role === activeRole;
+        var hay = (el.dataset.search + " " + el.textContent).toLowerCase();
+        el.style.display = roleOk && (!q || hay.includes(q)) ? "" : "none";
+      });
+    }
+
+    initTheme();
+    loadChecklist();
+  </script>
 </body>
 </html>
